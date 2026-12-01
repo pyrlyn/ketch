@@ -2,6 +2,7 @@
 
 If an `AGENTS.md` or `CLAUDE.md` exists higher in the tree, follow it too; on conflict, ask the creator.
 
+
 ## What this project is
 
 A port of [ketch](https://github.com/pyrlyn/ketch) (Rust) to Kotlin: the core and the `ketch`
@@ -84,25 +85,30 @@ Rules for agents:
 
 ## Build and test
 
-Needs JDK 21 and the `shared-settings`, `pyrlyn-kit`, `pyrlyn-snapshot`, `pyrlyn-glass`, `pyrlyn-fluent` and `pyrlyn-adwaita` builds in
-`packages/`, found in any ancestor directory (or `SHARED_SETTINGS_DIR`, `KOTLIN_KIT_DIR`,
-`KOTLIN_SNAPSHOT_DIR`, `KOTLIN_GLASS_DIR`, `KOTLIN_FLUENT_DIR`, `KOTLIN_ADWAITA_DIR`).
-Files, TOML, YAML, semver, HTTP and SQLite come from pyrlyn-kit: change them there, not here.
-Glass components come from pyrlyn-glass, Windows ones from pyrlyn-fluent and Linux ones from
-pyrlyn-adwaita; none holds business
-logic: what is ketch's stays in
-`desktop/`.
+Install [mise](https://mise.jdx.dev/), then run `mise install` in this repository (versions are
+pinned in `mise.toml`). That provides JDK 21, Gradle and Conan. The shared Kotlin builds
+(`shared-settings`, `pyrlyn-kit`, `pyrlyn-snapshot`, `pyrlyn-glass`, `pyrlyn-fluent` and
+`pyrlyn-adwaita`) still come from `packages/`, found in any ancestor directory (or
+`SHARED_SETTINGS_DIR`, `KOTLIN_KIT_DIR`, `KOTLIN_SNAPSHOT_DIR`, `KOTLIN_GLASS_DIR`,
+`KOTLIN_FLUENT_DIR`, `KOTLIN_ADWAITA_DIR`). Files, TOML, YAML, semver, HTTP and SQLite come from
+pyrlyn-kit: change them there, not here. Glass components come from pyrlyn-glass, Windows ones from
+pyrlyn-fluent and Linux ones from pyrlyn-adwaita; none holds business logic: what is ketch's stays
+in `desktop/`.
 
 ```bash
-./gradlew build                    # everything: compile, tests, ktlint, detekt
-./gradlew macosArm64Test           # native unit tests
-./gradlew :desktop:run             # the desktop app; KETCH_LOOK=fluent shows another system's look
-./gradlew :desktop:packageDmg      # the app's package, with the release ketch inside
-./gradlew ktlintFormat             # fix formatting
-./gradlew :desktop:e2e             # the window, the real ketch and a stand-in GitHub, every screen against its reference
-desktop/e2e/linux/run.sh           # the same on Linux, in a Docker image on Colima
-desktop/e2e/windows/run.sh         # the same in the Parallels Windows VM
+mise install                   # JDK 21, Gradle, Conan
+mise run build                 # everything: compile, tests, ktlint, detekt
+mise run test                  # unit tests for the host's targets
+mise run desktop               # the desktop app; KETCH_LOOK=fluent shows another system's look
+mise run package-dmg           # the app's package, with the release ketch inside
+mise run format                # fix formatting
+mise run e2e                   # the window, the real ketch and a stand-in GitHub, every screen against its reference
+mise run e2e-linux             # the same on Linux, in a Docker image on Colima
+mise run e2e-windows           # the same in the Parallels Windows VM
 ```
+
+The same Gradle tasks remain available through `./gradlew`. The full task list is in
+[Building](docs/building.md).
 
 `-Pe2e.record`, on any of the three, writes the references instead of comparing. A failed comparison leaves
 `<screen>_compare.png` and `<screen>_actual.png` in `desktop/build/e2e`. A change that moves a screen records on all three
