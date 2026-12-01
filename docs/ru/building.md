@@ -7,6 +7,9 @@
 Gradle и Conan. Те же задачи Gradle остаются доступны через `./gradlew`, когда эти инструменты
 есть в `PATH`.
 
+В Windows mise по умолчанию запускает задачи через `cmd /c`, который не может запустить `./gradlew` или shell-скрипты в `scripts/ci`. Используйте `mise run --shell 'bash -c' <task>` (Git bash). CI всегда передаёт этот флаг.
+
+
 Сборке также нужны шесть общих сборок в `packages/` рабочей области (`../../packages/` от
 основного checkout): `shared-settings` даёт общие настройки Kotlin/Native, ktlint, detekt и
 необязательный удалённый кэш сборки; `pyrlyn-kit` даёт библиотеки TOML, YAML, semver, HTTP и SQLite;

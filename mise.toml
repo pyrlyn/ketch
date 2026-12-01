@@ -2,12 +2,6 @@
 # Keep `gradle` in step with gradle/wrapper/gradle-wrapper.properties.
 # Commands go through `mise run <task>` or `mise exec -- <cmd>` so they use this file's tools.
 
-# GitHub Windows runners (and this workflow) use Git bash. mise would otherwise run
-# inline tasks with `cmd /c`, which cannot start `scripts/ci/*.sh` or `./gradlew`.
-[settings]
-windows_default_inline_shell_args = "bash -o errexit -c"
-windows_default_file_shell_args = "bash"
-
 [tools]
 java = "temurin-21.0.13.1+2.0.LTS"  # JDK for Gradle, the Kotlin daemon and the desktop app
 gradle = "9.8.2"                    # same as the wrapper

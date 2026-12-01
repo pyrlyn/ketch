@@ -7,6 +7,9 @@ Toolchain versions are pinned in [`mise.toml`](../mise.toml) at the repository r
 Gradle and Conan. The same Gradle tasks remain available through `./gradlew` once those tools are
 on `PATH`.
 
+On Windows, mise runs tasks with `cmd /c` by default, which cannot start `./gradlew` or the `scripts/ci` shell scripts. Use `mise run --shell 'bash -c' <task>` (Git bash). CI always passes that flag.
+
+
 The build also needs six shared builds in the workspace's `packages/` (`../../packages/` from the
 main checkout): `shared-settings` supplies the shared Kotlin/Native settings, ktlint, detekt and the
 optional remote build cache; `pyrlyn-kit` supplies the TOML, YAML, semver, HTTP and SQLite
