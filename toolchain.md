@@ -1,9 +1,14 @@
 # Toolchain
 
+Install [mise](https://mise.jdx.dev/) and run `mise install` in this repository. Versions are pinned
+in [`mise.toml`](mise.toml). After that, use `mise run <task>` (see [Building](docs/building.md)) or
+`mise exec -- <command>` so the command sees this toolchain. Translations:
+[Русский](docs/ru/toolchain.md), [Українська](docs/uk/toolchain.md). English is the source of truth.
+
 | Program | How to install | Why here | Source |
 | --- | --- | --- | --- |
-| JDK 21 (Temurin) | mise | Runs Gradle, the Kotlin daemon and the desktop app; its jpackage builds the app's dmg, deb and msi | https://adoptium.net |
-| Gradle 9.8.2 | wrapper (`./gradlew`) | Build | https://github.com/gradle/gradle |
+| JDK 21 (Temurin 21.0.13.1+2.0.LTS) | mise | Runs Gradle, the Kotlin daemon and the desktop app; its jpackage builds the app's dmg, deb and msi | https://adoptium.net |
+| Gradle 9.8.2 | mise (same as the wrapper, `./gradlew`) | Build | https://github.com/gradle/gradle |
 | Kotlin 2.4.21 | Gradle plugin | Language, Kotlin/Native, Kotlin Multiplatform | https://github.com/JetBrains/kotlin |
 | shared-settings | `packages/shared-settings` above the build (or `SHARED_SETTINGS_DIR`), local included build | Shared targets, release size, ktlint, detekt, settings | `packages/shared-settings` (no remote) |
 | pyrlyn-kit | `packages/pyrlyn-kit` above the build (or `KOTLIN_KIT_DIR`), local included build | File, TOML, YAML, semver, HTTP, SQLite and child-process libraries shared with rtok-kotlin | `packages/pyrlyn-kit` (no remote) |
@@ -12,7 +17,7 @@
 | pyrlyn-fluent | `packages/pyrlyn-fluent` above the build (or `KOTLIN_FLUENT_DIR`), local included build | Windows 11 UI components of the Windows look | `packages/pyrlyn-fluent` (https://github.com/pyrlyn/packages) |
 | pyrlyn-adwaita | `packages/pyrlyn-adwaita` above the build (or `KOTLIN_ADWAITA_DIR`), local included build | Adwaita-style UI components of the Linux look | `packages/pyrlyn-adwaita` (https://github.com/pyrlyn/packages) |
 | git | system | Version control | https://git-scm.com |
-| conan 2.33.0 | mise (pyrlyn-kit) | Fetches the static bzip2 and liblzma that pyrlyn-kit's `archive` links | https://github.com/conan-io/conan |
+| conan 2.34.0 | mise (pyrlyn-kit) | Fetches the static bzip2 and liblzma that pyrlyn-kit's `archive` links | https://github.com/conan-io/conan |
 | zlib | Kotlin/Native platform library (`platform.zlib`), via pyrlyn-kit | gzip and deflate in archives | https://zlib.net |
 | hdiutil, pkgutil, ditto | macOS system | Unpacking `.dmg` and `.pkg` releases | https://developer.apple.com |
 | Docker on Colima | Homebrew | Runs `:desktop:e2e` on Linux, in `desktop/e2e/linux/Dockerfile` (Temurin 21, Cantarell, Xvfb) | https://github.com/abiosoft/colima |
@@ -59,5 +64,7 @@
 
 | Package | Where | Source | Why here |
 | --- | --- | --- | --- |
-| java temurin-21 | global | https://adoptium.net | JDK |
-| gradle 9.8.2 | global | https://github.com/gradle/gradle | Same as the wrapper |
+| java temurin-21.0.13.1+2.0.LTS | mise.toml | https://adoptium.net | JDK |
+| gradle 9.8.2 | mise.toml | https://github.com/gradle/gradle | Same as the wrapper |
+| conan 2.34.0 | mise.toml | https://github.com/conan-io/conan | Fetches static bzip2 and liblzma for pyrlyn-kit |
+| libunistring-dev | apt, CI Linux only | https://www.gnu.org/software/libunistring/ | Headers so the ketch-core test binary can link libunistring; the runner image has only the runtime library. mise has no apt/system-library backend, so this stays an apt package in `.github/workflows/ci.yml`. |

@@ -1,0 +1,14 @@
+# Shared tool setup for the pipeline jobs: mise first, then caches.
+# Gradle itself comes from mise.toml / the wrapper; setup-gradle only caches GRADLE_USER_HOME.
+name: ci-tools
+description: Install the mise toolchain and restore the Gradle and Kotlin/Native caches
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d
+    - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      with:
+        path: ~/.konan
+        key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml', 'mise.toml', 'scripts/ci/konan-bootstrap/**') }}
+        restore-keys: konan-${{ runner.os }}-
