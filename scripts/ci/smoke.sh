@@ -8,7 +8,11 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
 target="${1:?usage: $0 <target> [exe]}"
 exe="${2:-kexe}"
-version="$(sed -nE 's/^const val VERSION = "([^"]+)"$//p' ketch-core/src/commonMain/kotlin/ketch/core/Version.kt)"
+version="$(sed -nE 's/^const val VERSION = "([^"]+)"$/\1/p' ketch-core/src/commonMain/kotlin/ketch/core/Version.kt)"
+if [ -z "$version" ]; then
+  echo "could not read VERSION from ketch-core/src/commonMain/kotlin/ketch/core/Version.kt" >&2
+  exit 1
+fi
 bin="ketch/build/bin/${target}/releaseExecutable/ketch.${exe}"
 out="$("$bin" --version)"
 echo "$out"

@@ -4,8 +4,12 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
-KOTLIN_VERSION="$(sed -nE 's/^kotlin = "([^"]+)"$//p' gradle/libs.versions.toml)"
+KOTLIN_VERSION="$(sed -nE 's/^kotlin = "([^"]+)"$/\1/p' gradle/libs.versions.toml)"
 export KOTLIN_VERSION
+if [ -z "$KOTLIN_VERSION" ]; then
+  echo "could not read kotlin version from gradle/libs.versions.toml" >&2
+  exit 1
+fi
 if [ "$#" -eq 0 ]; then
   echo "usage: $0 linkDebugExecutable<Target> [linkDebugExecutable<Target>...]" >&2
   exit 2
