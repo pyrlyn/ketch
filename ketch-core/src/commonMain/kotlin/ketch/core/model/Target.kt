@@ -5,6 +5,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonIgnoreUnknownKeys
 
+/** An operating system ketch installs for, with the tokens that name it in asset file names. */
 @Serializable
 enum class Os(
     private val display: String,
@@ -18,12 +19,13 @@ enum class Os(
     Linux("linux", listOf("linux", "gnu", "musl")),
 
     @SerialName("windows")
-    Windows("windows", listOf("windows", "win32", "win64", "win", "msvc")),
+    Windows("windows", listOf("windows", "win32", "win64", "win", "msvc", "mingw")),
     ;
 
     override fun toString() = display
 }
 
+/** A CPU architecture, with the tokens that name it in asset file names. */
 @Serializable
 enum class Arch(
     private val display: String,
@@ -43,6 +45,7 @@ enum class Arch(
     override fun toString() = display
 }
 
+/** The OS and architecture an asset is picked for. */
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
 @JsonIgnoreUnknownKeys

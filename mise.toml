@@ -1,11 +1,33 @@
-# Toolchain for ketch-kotlin, installed with `mise install` (see toolchain.md).
+# Toolchain for ketch, installed with `mise install` (see toolchain.md).
 # Keep `gradle` in step with gradle/wrapper/gradle-wrapper.properties.
-[tools]
-java = "temurin-21"   # JDK for Gradle, the Kotlin daemon and the desktop app
-gradle = "9.8.2"      # same as the wrapper
+# Commands go through `mise run <task>` or `mise exec -- <cmd>` so they use this file's tools.
 
+[tools]
+java = "temurin-21.0.13.1+2.0.LTS"  # JDK for Gradle, the Kotlin daemon and the desktop app
+gradle = "9.8.2"                    # same as the wrapper
+conan = "2.34.0"                    # pyrlyn-kit :archive links bzip2/liblzma from ConanCenter (`conan install` during the build)
+
+# --- local development ---
+[tasks.build]
+description = "Compile, tests, ktlint and detekt"
+run = "./gradlew build"
+[tasks.test]
+description = "Unit tests for the host's targets"
+run = "./gradlew test"
+[tasks.desktop]
+description = "Run the Compose desktop app"
+run = "./gradlew :desktop:run"
+[tasks.package-dmg]
+description = "Desktop app package with the release ketch inside (macOS)"
+run = "./gradlew :desktop:packageDmg"
+[tasks.package-deb]
+description = "Desktop app package with the release ketch inside (Linux)"
+run = "./gradlew :desktop:packageDeb"
+[tasks.package-msi]
+description = "Desktop app package with the release ketch inside (Windows)"
+run = "./gradlew :desktop:packageMsi"
 [tasks.release]
-description = "Release binary, full whole-program optimization (for shipping)"
+description = "Release binary, full whole-program optimization (for shipping, macOS arm64)"
 run = "./gradlew :ketch:linkReleaseExecutableMacosArm64"
 [tasks.release-fast]
 description = "Release binary from the K/N release binary cache; dev/CI only, never ship"
@@ -16,3 +38,29 @@ run = "./gradlew ktlintCheck detekt"
 [tasks.format]
 description = "ktlint auto-format"
 run = "./gradlew ktlintFormat"
+[tasks.e2e]
+description = "Desktop end-to-end screenshot tests on the host"
+run = "./gradlew :desktop:e2e"
+[tasks.e2e-linux]
+description = "Desktop e2e in the Linux Docker image on Colima"
+run = "desktop/e2e/linux/run.sh"
+[tasks.e2e-windows]
+description = "Desktop e2e in the Parallels Windows VM"
+run = "desktop/e2e/windows/run.sh"
+
+# --- CI (same Gradle commands as .github/workflows/ci.yml) ---
+[tasks.konan-bootstrap]
+description = "Warm the Kotlin/Native toolchain (pass linkDebugExecutable* task names)"
+run = "scripts/ci/konan-bootstrap.sh"
+[tasks.ci-linux]
+description = "Linux x64 tests and the release link (CI)"
+run = "./gradlew -Pdiffuser.allTargets=true linuxX64Test :ketch:linkReleaseExecutableLinuxX64 --continue --console=plain"
+[tasks.ci-macos]
+description = "macOS arm64 tests, lint and the release link (CI)"
+run = "./gradlew macosArm64Test ktlintCheck detekt :ketch:linkReleaseExecutableMacosArm64 --console=plain"
+[tasks.ci-windows]
+description = "Windows x64 tests and the release link (CI); ktlint is skipped on this host"
+run = "./gradlew mingwX64Test :ketch:linkReleaseExecutableMingwX64 -x ktlintCheck --console=plain"
+[tasks.smoke]
+description = "Check that the release CLI reports the project version (args: target [exe])"
+run = "scripts/ci/smoke.sh"
