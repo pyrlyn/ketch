@@ -9,6 +9,11 @@ import com.sun.jna.NativeLibrary
 import com.sun.jna.Pointer
 
 private const val SEPARATOR_NONE = 1L
+private const val PROBE_DELAY_MS = 4000L
+private const val PROBE_LEFT_X = 290.0
+private const val PROBE_RIGHT_X = 1000.0
+private const val PROBE_MAX_TOP = 70
+private const val PROBE_STEP = 4
 
 private val send by lazy { Function.getFunction("objc", "objc_msgSend") }
 
@@ -58,11 +63,11 @@ private fun probe(
     height: Int,
 ) {
     Thread {
-        Thread.sleep(4000)
+        Thread.sleep(PROBE_DELAY_MS)
         onAppKitThread {
             val root = nsWindow.send("contentView")!!.send("superview")!!
-            for (x in listOf(290.0, 1000.0)) {
-                for (top in 0..70 step 4) {
+            for (x in listOf(PROBE_LEFT_X, PROBE_RIGHT_X)) {
+                for (top in 0..PROBE_MAX_TOP step PROBE_STEP) {
                     val view = root.send("hitTest:", x, (height - top).toDouble())
                     println("PROBE x=$x top=$top ${view?.send("className")?.send("UTF8String")?.getString(0)}")
                 }
