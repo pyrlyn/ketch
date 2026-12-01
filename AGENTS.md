@@ -2,7 +2,6 @@
 
 If an `AGENTS.md` or `CLAUDE.md` exists higher in the tree, follow it too; on conflict, ask the creator.
 
-Translations: [Русский](docs/ru/AGENTS.md), [Українська](docs/uk/AGENTS.md). English is the source of truth.
 
 ## What this project is
 

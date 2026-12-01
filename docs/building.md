@@ -1,6 +1,5 @@
 # Building
 
-Translations: [Русский](ru/building.md), [Українська](uk/building.md). English is the source of truth.
 
 Toolchain versions are pinned in [`mise.toml`](../mise.toml) at the repository root. Install
 [mise](https://mise.jdx.dev/), then run `mise install` here: that provides JDK 21 (Temurin),

@@ -2,8 +2,7 @@
 
 Install [mise](https://mise.jdx.dev/) and run `mise install` in this repository. Versions are pinned
 in [`mise.toml`](mise.toml). After that, use `mise run <task>` (see [Building](docs/building.md)) or
-`mise exec -- <command>` so the command sees this toolchain. Translations:
-[Русский](docs/ru/toolchain.md), [Українська](docs/uk/toolchain.md). English is the source of truth.
+`mise exec -- <command>` so the command sees this toolchain.
 
 | Program | How to install | Why here | Source |
 | --- | --- | --- | --- |

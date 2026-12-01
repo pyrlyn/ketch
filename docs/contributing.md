@@ -1,6 +1,5 @@
 # Contributing
 
-Translations: [Русский](ru/contributing.md), [Українська](uk/contributing.md). English is the source of truth.
 
 The full rules are in [AGENTS.md](../AGENTS.md). In short:
 

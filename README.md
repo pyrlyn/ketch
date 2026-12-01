@@ -9,7 +9,6 @@ This is the Kotlin implementation of ketch. The earlier Rust tree lives in [pyrl
 
 Status: early port. What is ported so far is tracked in [plan/README.md](plan/README.md).
 
-Translations of this README and the other docs: [Русский](docs/ru/README.md), [Українська](docs/uk/README.md). English is the source of truth.
 
 ## Quick start
 
