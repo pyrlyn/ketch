@@ -13,7 +13,7 @@ description = "Compile, tests, ktlint and detekt"
 run = "./gradlew build"
 [tasks.test]
 description = "Unit tests for the host's targets"
-run = "./gradlew test"
+run = './gradlew test allTests{% if os() == "linux" %} -Pdiffuser.allTargets=true{% endif %}'
 [tasks.desktop]
 description = "Run the Compose desktop app"
 run = "./gradlew :desktop:run"

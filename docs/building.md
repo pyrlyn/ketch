@@ -40,7 +40,7 @@ The Kotlin/Native debug executable lives at `ketch/build/bin/<target>/debugExecu
 | --- | --- |
 | `mise install` | Installs the versions in `mise.toml` (JDK, Gradle, Conan). |
 | `mise run build` | `./gradlew build`: compile, tests, ktlint, detekt. |
-| `mise run test` | `./gradlew test`: unit tests for the host's targets. |
+| `mise run test` | `./gradlew test allTests` runs the desktop, wire and native tests. On Linux, mise also passes `-Pdiffuser.allTargets=true`. |
 | `mise run desktop` | `./gradlew :desktop:run`. |
 | `mise run package-dmg` / `package-deb` / `package-msi` | The desktop app package, with the release `ketch` inside. |
 | `mise run release` | `./gradlew :ketch:linkReleaseExecutableMacosArm64`: the shipped release binary, with full whole-program optimization. |
