@@ -1,5 +1,6 @@
 package ketch.desktop.core
 
+import ketch.desktop.store.packageLink
 import ketch.wire.Answer
 import ketch.wire.Call
 import ketch.wire.Event
@@ -70,6 +71,14 @@ class ServeCoreTest {
             assertTrue(core.version.isNotBlank())
             assertEquals(emptyList(), core.value<List<Package>>(Call.InstalledPackages))
             assertEquals(root.toString(), core.value<String>(Call.Root))
+        }
+
+    @Test
+    fun theNativeCoreAcceptsTheStoresPackageLinks() =
+        serving { core ->
+            val name = "ripgrep"
+            assertEquals(name, core.value<String>(packageLink(name)))
+            assertFailsWith<CoreException> { core.call(Call.PackageForLink("ketch://install/$name")) }
         }
 
     @Test
