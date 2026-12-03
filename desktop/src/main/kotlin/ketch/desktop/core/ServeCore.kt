@@ -48,9 +48,11 @@ fun locateKetch(
 
 class ServeCore private constructor(
     private val process: Process,
-    private val reader: BufferedReader,
-    override val version: String,
 ) : Core {
+    private val reader = process.inputStream.bufferedReader(Charsets.UTF_8)
+    private lateinit var greeting: ServeMessage.Hello
+    override val version: String get() = greeting.version
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val writer: Writer = process.outputStream.bufferedWriter(Charsets.UTF_8)
     private val calls = ConcurrentHashMap<Long, Open>()
@@ -73,8 +75,16 @@ class ServeCore private constructor(
         }
     }
 
-    private fun begin() {
+    private suspend fun begin(exe: Path) {
+        // Startup diagnostics can fill the pipe before the child gets to its greeting.
         val drained = scope.launch { stderr.drain(process.errorStream.bufferedReader(Charsets.UTF_8)) }
+        val hello = reader.readLine()?.let(::decode) as? ServeMessage.Hello
+        if (hello == null || hello.protocol != PROTOCOL) {
+            val why = hello?.let { tr(Res.string.core_wrong_protocol, it.protocol, PROTOCOL) } ?: tr(Res.string.core_no_hello)
+            withTimeoutOrNull(DRAIN_MILLIS) { drained.join() }
+            throw CoreException(KetchError.Other(listOf(tr(Res.string.core_cannot_serve, exe, why), stderr.text()).filter { it.isNotEmpty() }.joinToString("\n")))
+        }
+        greeting = hello
         scope.launch { route(drained) }
     }
 
@@ -202,25 +212,13 @@ class ServeCore private constructor(
                     } catch (e: IOException) {
                         throw CoreException(KetchError.Other(tr(Res.string.core_cannot_run, exe, e.message.orEmpty())), e)
                     }
-                val reader = process.inputStream.bufferedReader(Charsets.UTF_8)
-                val hello = reader.readLine()?.let(::decode) as? ServeMessage.Hello
-                if (hello == null || hello.protocol != PROTOCOL) {
-                    val why = hello?.let { tr(Res.string.core_wrong_protocol, it.protocol, PROTOCOL) } ?: tr(Res.string.core_no_hello)
-                    // A child that ended has said why on stderr; one still running may never close it.
-                    val exited = process.waitFor(DRAIN_MILLIS, TimeUnit.MILLISECONDS)
-                    val err =
-                        if (exited) {
-                            process.errorStream
-                                .bufferedReader()
-                                .readText()
-                                .trim()
-                        } else {
-                            ""
-                        }
-                    process.destroyForcibly()
-                    throw CoreException(KetchError.Other(listOf(tr(Res.string.core_cannot_serve, exe, why), err).filter { it.isNotEmpty() }.joinToString("\n")))
-                }
-                ServeCore(process, reader, hello.version).also { it.begin() }
+                val core = ServeCore(process)
+                runCatching { core.begin(exe) }
+                    .onFailure {
+                        process.destroyForcibly()
+                        core.scope.cancel()
+                    }.getOrThrow()
+                core
             }
 
         private fun decode(line: String): ServeMessage? =

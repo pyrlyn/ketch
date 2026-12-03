@@ -13,6 +13,9 @@ truth for behaviour: the command line, its output, the config and manifest TOML,
 | `buildSrc/` | Convention plugins `ketch.kmp` and `ketch.compose`. |
 | `plan/` | Tasks, one folder per task; `plan/README.md` holds the port map and decisions. |
 
+The desktop app reads stderr as soon as it starts `ketch serve`, so startup diagnostics
+cannot block the JSON greeting. If the handshake fails, the app reports the tail of those diagnostics.
+
 ## How the core reports progress
 
 The core prints nothing. It sends `ketch.core.report.Event`s to a `Reporter`: the CLI renders them

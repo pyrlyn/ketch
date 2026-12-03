@@ -133,6 +133,25 @@ class ServeCoreTest {
         }
 
     @Test
+    fun startupDrainsDiagnosticsBeforeTheGreeting() =
+        runBlocking {
+            // The watchdog makes a blocked pipe fail the handshake instead of hanging the suite.
+            val watchdogSeconds = 5
+            val diagnosticBytes = 1024 * 1024
+            val fake =
+                script(
+                    """
+                    (sleep $watchdogSeconds >/dev/null 2>&1 && echo timeout) &
+                    watchdog=$!
+                    dd if=/dev/zero bs=$diagnosticBytes count=1 >&2 || exit 1
+                    echo '{"type":"hello","protocol":1,"version":"ready"}'
+                    kill "${'$'}watchdog"
+                    """.trimIndent(),
+                )
+            ServeCore.start(fake).use { assertEquals("ready", it.version) }
+        }
+
+    @Test
     fun closingFailsOpenAndFutureCallsEvenWhileStderrIsStillDraining() =
         runBlocking {
             val fake = script("""echo '{"type":"hello","protocol":1,"version":"x"}'; sleep 2 >&2 & cat >/dev/null""")
