@@ -108,7 +108,6 @@ jobs:
       TARGET: ${{ matrix.target }}
       TRIPLE: ${{ matrix.triple }}
       EXE: ${{ matrix.exe }}
-      VERSION: ${{ needs.checks.outputs.version }}
       TAG: ${{ needs.checks.outputs.tag }}
     strategy:
       fail-fast: true
@@ -181,11 +180,7 @@ jobs:
             **/build/reports/tests/
           if-no-files-found: ignore
       - name: Smoke test
-        run: |
-          set -euo pipefail
-          out="$("ketch/build/bin/$TARGET/releaseExecutable/ketch.$EXE" --version)"
-          echo "$out"
-          grep -qF "ketch $VERSION" <<<"$out" || { echo "::error::--version does not report $VERSION"; exit 1; }
+        run: scripts/ci/smoke.sh "$TARGET" "$EXE"
       - name: Package
         run: |
           set -euo pipefail

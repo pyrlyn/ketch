@@ -145,8 +145,9 @@ class EndToEndTest {
         fun discoverAndInstall() {
             waitFor("page-discover")
             test.waitUntil(timeoutMillis = TIMEOUT) {
-                store.state.value.search.known
-                    .isNotEmpty()
+                // The sidebar also shows the result of the independent startup Doctor call.
+                val state = store.state.value
+                state.search.known.isNotEmpty() && state.checks.isNotEmpty()
             }
             settled()
             screen("discover")

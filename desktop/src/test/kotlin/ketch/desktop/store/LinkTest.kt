@@ -12,16 +12,18 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
+internal fun packageLink(name: String) = Call.PackageForLink("ketch://package/$name")
+
 /** A `ketch://` link only shows a package; it never installs one on its own. */
 class LinkTest {
-    private fun linkTo(name: String) = Scenario("link", "a ketch:// link", Call.PackageForLink("ketch://install/$name"), emptyList(), Outcome.Ok(JsonPrimitive(name)))
+    private fun linkTo(name: String) = Scenario("link", "a ketch:// link", packageLink(name), emptyList(), Outcome.Ok(JsonPrimitive(name)))
 
     @Test
     fun aLinkToAKnownPackageOpensItsPageWithoutInstalling() =
         runTest {
             val core = FakeCore().script(scenario("search")).script(linkTo("ripgrep"))
             val store = KetchStore(core)
-            store.open("ketch://install/ripgrep")
+            store.open(packageLink("ripgrep").url)
             assertEquals("ripgrep", store.state.value.linked)
             assertTrue(core.calls.none { it is Call.Install }, core.calls.toString())
             store.clearLink()
@@ -34,7 +36,7 @@ class LinkTest {
             val core = FakeCore().script(scenario("installed")).script(linkTo("fd"))
             val store = KetchStore(core)
             store.refresh()
-            store.open("ketch://install/fd")
+            store.open(packageLink("fd").url)
             assertEquals("fd", store.state.value.linked)
             assertTrue(core.calls.none { it is Call.Search })
         }
@@ -43,7 +45,7 @@ class LinkTest {
     fun aLinkToAPackageNobodyKnowsIsReported() =
         runTest {
             val store = KetchStore(FakeCore().script(scenario("search")).script(linkTo("nope")))
-            store.open("ketch://install/nope")
+            store.open(packageLink("nope").url)
             assertNull(store.state.value.linked)
             assertEquals("No package named nope.", store.state.value.error)
         }
