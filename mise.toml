@@ -2,6 +2,8 @@
 # Keep `gradle` in step with gradle/wrapper/gradle-wrapper.properties.
 # Commands go through `mise run <task>` or `mise exec -- <cmd>` so they use this file's tools.
 
+min_version = "2026.11.14"
+
 [tools]
 java = "temurin-21.0.13.1+2.0.LTS"  # JDK for Gradle, the Kotlin daemon and the desktop app
 gradle = "9.8.2"                    # same as the wrapper
