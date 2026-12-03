@@ -39,6 +39,8 @@ ketch uninstall repo         # remove it again
 
 `ketch --help` and `ketch <command> --help` list every option. The command set also includes `update`, `outdated`, `info`, `search`, `pin`, `rollback`, `doctor`, `self`, and others.
 
+Search trims Unicode whitespace. The CLI rejects an empty query, while an empty desktop search browses known packages.
+
 ## Documentation
 
 - [Building](docs/building.md): toolchain, mise setup and tasks, shared builds, Gradle and packaging, tests.

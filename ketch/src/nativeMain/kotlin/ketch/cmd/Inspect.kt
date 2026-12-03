@@ -32,6 +32,7 @@ import ketch.core.resolve.scoreAssets
 import ketch.core.source.SourceRegistry
 import ketch.core.state.State
 import ketch.core.text.bytes
+import ketch.core.text.rustTrim
 import ketch.core.text.truncate
 import ketch.ui.bold
 import ketch.ui.ctx
@@ -368,7 +369,7 @@ fun search(
     cfg: Config,
     args: Matches,
 ) {
-    val query = args.values("query").joinToString(" ").trim()
+    val query = args.values("query").joinToString(" ").rustTrim()
     if (query.isEmpty()) throw KetchError.Msg("nothing to search for")
     val limit = args.count("limit")
     // Curated manifests first: they install with better names and known binaries, so they are the answer whenever one
