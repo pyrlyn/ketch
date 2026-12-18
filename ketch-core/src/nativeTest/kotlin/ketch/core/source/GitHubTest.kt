@@ -51,6 +51,47 @@ class GitHubTest {
     }
 
     @Test
+    fun aSidecarIgnoresUnmatchedMultiEntryAndConflictingFiles() {
+        val a = "a".repeat(64)
+        val b = "b".repeat(64)
+        assertNull(sidecarHex("$a  other1.bin\n$b  other2.bin\n", "tool.tar.gz"))
+        assertNull(sidecarHex("$a  tool.tar.gz\n$b  tool.tar.gz\n", "tool.tar.gz"))
+        assertEquals(a, sidecarHex("${"A".repeat(64)}\n", "tool.tar.gz"))
+    }
+
+    @Test
+    fun checksumsPrioritisesAggregateFilesAheadOfUnrelatedSidecars() {
+        val expected = "d".repeat(64)
+        LoopbackServer { request ->
+            val path =
+                request
+                    .decodeToString()
+                    .lineSequence()
+                    .first()
+                    .split(' ')
+                    .getOrElse(1) { "" }
+            val body =
+                if (path == "/SHA256SUMS") {
+                    "$expected  wanted.tar.gz\n"
+                } else {
+                    "${"a".repeat(64)}  other.tar.gz\n"
+                }
+            "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: ${body.length}\r\nConnection: close\r\n\r\n$body"
+                .encodeToByteArray()
+        }.use { server ->
+            val assets =
+                (1..14).map { i ->
+                    ReleaseAsset("other-$i.tar.gz.sha256", "${server.url}/other-$i.tar.gz.sha256")
+                } + ReleaseAsset("SHA256SUMS", "${server.url}/SHA256SUMS")
+            val release = Release(Version.parse("1.0.0"), "v1.0.0", assets = assets)
+            withFreshHttp { http ->
+                val map = GitHubSource(http, server.url).checksums("owner/repo", release, "wanted.tar.gz")
+                assertEquals(expected, map["wanted.tar.gz"])
+            }
+        }
+    }
+
+    @Test
     fun readsTheApiDigestField() {
         assertEquals("a".repeat(64), parseDigest("sha256:${"a".repeat(64)}"))
         assertNull(parseDigest("md5:abc"))

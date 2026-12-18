@@ -24,6 +24,7 @@ import ketch.core.platform.pathIsWithin
 import ketch.core.platform.symlink
 import kotlinx.io.files.Path
 
+private val DRIVE = Regex("^[A-Za-z]:")
 private val PERMISSION_BITS = "777".toInt(8)
 private val OWNER_ALL = "700".toInt(8)
 
@@ -54,7 +55,7 @@ internal fun checkLinkTarget(
     target: String,
 ) {
     val reject = KetchError.Msg("refusing archive link $member -> $target that escapes the target directory")
-    if (target.startsWith('/')) throw reject
+    if (target.startsWith('/') || '\\' in target || DRIVE.containsMatchIn(target)) throw reject
     // Depth of the directory holding the link, relative to the payload root.
     var depth = member.split('/').size - 1
     for (part in target.split('/').filter { it.isNotEmpty() && it != "." }) {
