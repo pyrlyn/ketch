@@ -89,4 +89,12 @@ class ArchiveLinksTest {
         assertFails { checkLinkTarget("tool", "/etc/passwd") }
         assertFails { checkLinkTarget("tool", "../outside") }
     }
+
+    @Test
+    fun refusesLinksWithWindowsSeparatorsOrDrivePrefixes() {
+        assertFails { checkLinkTarget("bin/tool", "..\\..\\secret") }
+        assertFails { checkLinkTarget("tool", "\\Windows\\win.ini") }
+        assertFails { checkLinkTarget("tool", "C:\\Windows\\win.ini") }
+        assertFails { checkLinkTarget("tool", "C:secret") }
+    }
 }
