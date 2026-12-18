@@ -41,6 +41,7 @@ ketch uninstall repo         # remove it again
 
 ## Documentation
 
+- [Documentation map](docs/Home.md): every note; `docs/` is an Obsidian vault.
 - [Building](docs/building.md): toolchain, mise setup and tasks, shared builds, Gradle and packaging, tests.
 - [Architecture](docs/architecture.md): modules and how they fit together.
 - [Contributing](docs/contributing.md): rules for changes.

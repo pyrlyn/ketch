@@ -1,3 +1,10 @@
+---
+title: Building
+tags:
+  - ketch
+  - guide
+---
+
 # Building
 
 
