@@ -48,9 +48,11 @@ import ketch.ui.warnUnlogged
 import kotlinx.io.files.Path
 import kotlin.system.exitProcess
 
+internal expect fun platformArguments(args: Array<String>): List<String>
+
 fun main(args: Array<String>) {
     prepareConsole()
-    val argv = args.toList()
+    val argv = platformArguments(args)
     intercept(argv)?.let { exitProcess(it) }
     serveIntercept(argv)?.let { exitProcess(it) }
     when (val parsed = parse(ketchCli(), argv, terminalSettings("ketch"))) {
