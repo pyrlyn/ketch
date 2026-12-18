@@ -7,16 +7,19 @@
 package ketch.core.extract.macos
 
 import fs.EntryKind
+import fs.FsException
 import fs.TempDir
 import fs.entryKind
 import fs.isDir
 import fs.joinPath
 import fs.listDir
+import fs.readLink
 import fs.walk
 import ketch.core.error.KetchError
 import ketch.core.error.ioAt
 import ketch.core.extract.Extractor
 import ketch.core.extract.resolvesInside
+import ketch.core.platform.symlink
 import ketch.core.text.rustTrim
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
@@ -220,10 +223,28 @@ object PkgExtractor : Extractor {
         runTool(PKGUTIL, listOf("--expand-full", src.toString(), expanded.toString()))
         val payloads = findPayloadRoots(expanded)
         if (payloads.isEmpty()) throw KetchError.Msg("$src expanded but contained no payload")
-        for (payload in payloads) {
-            for (name in ioAt(payload) { listDir(payload) }) copyTree(joinPath(payload, name), joinPath(dest, name))
-        }
+        for (payload in payloads) copyPayload(payload, dest)
         ensureLinksInside(dest)
+    }
+}
+
+/**
+ * Copy what one expanded payload holds into [dest], a link at its top level as the link it is.
+ *
+ * `ditto` follows a link it is handed by name, as its source and as its destination alike. Copied like every other
+ * entry, a top-level `data -> /etc` would arrive as a copy of `/etc` with no link left for [ensureLinksInside] to
+ * refuse, and a second component's `data/` would be written through the link the first one left.
+ */
+internal fun copyPayload(
+    payload: Path,
+    dest: Path,
+) {
+    for (name in ioAt(payload) { listDir(payload) }) {
+        val from = joinPath(payload, name)
+        val to = joinPath(dest, name)
+        if (entryKind(to) == EntryKind.Symlink) throw KetchError.Msg("refusing payload entry $name: an earlier component left a link there")
+        val target = if (entryKind(from) == EntryKind.Symlink) ioAt(from) { readLink(from) ?: throw FsException.ofErrno(from) } else null
+        if (target != null) symlink(target, to) else copyTree(from, to)
     }
 }
 
