@@ -167,22 +167,38 @@ class LockTest {
         // Proof for the parent that the filter reached this test, not an empty run that passes.
         write(joinPath(dir, "ran.$me"), "")
         for (round in 0 until ROUNDS) {
-            val held = runCatching { acquire(lock) }.getOrNull() ?: continue
+            val held =
+                try {
+                    acquire(lock)
+                } catch (_: KetchError.Busy) {
+                    continue
+                }
+            var simulatedCrash = false
             try {
-                createNew(inside, ByteArray(0))
-            } catch (e: FsException) {
-                write(joinPath(dir, "overlap.$me"), e.kind.name)
-            }
-            usleep(HOLD_MICROS)
-            runCatching { removeFile(inside) }
-            if (round % CRASH_EVERY == 0) {
-                // A crash: the file stays behind naming a pid that is gone, and every other contender judges it
-                // stale at once. Written in place, as Rust's `fs::write` does: replacing it would need every other
-                // handle on it to allow deletion, and on Windows one often does not for about a second.
-                SystemFileSystem.sink(lock).buffered().use { it.writeString("999999") }
-                releaseClaim(lock)
-            } else {
-                held.close()
+                try {
+                    createNew(inside, me.toString().encodeToByteArray())
+                } catch (e: FsException) {
+                    if (e.kind != FsException.Kind.AlreadyExists) throw e
+                    val observedLock = runCatching { readText(lock) }.getOrNull()
+                    val observedInside = runCatching { readText(inside) }.getOrNull()
+                    write(joinPath(dir, "overlap.$me"), "round=$round lock=$observedLock inside=$observedInside")
+                    return
+                }
+                try {
+                    usleep(HOLD_MICROS)
+                } finally {
+                    removeFile(inside)
+                }
+                if (round % CRASH_EVERY == 0) {
+                    // A crash: the file stays behind naming a pid that is gone, and every other contender judges it
+                    // stale at once. Written in place, as Rust's `fs::write` does: replacing it would need every other
+                    // handle on it to allow deletion, and on Windows one often does not for about a second.
+                    SystemFileSystem.sink(lock).buffered().use { it.writeString("999999") }
+                    releaseClaim(lock)
+                    simulatedCrash = true
+                }
+            } finally {
+                if (!simulatedCrash) held.close()
             }
         }
     }
@@ -206,7 +222,10 @@ class LockTest {
                 }
             for (out in results) assertTrue(out.status.success, out.stdout.decodeToString() + out.stderr.decodeToString())
             assertEquals(CONTENDERS, listDir(dir).count { it.startsWith("ran.") }, "not every contender ran")
-            val overlaps = listDir(dir).filter { it.startsWith("overlap.") }
+            val overlaps =
+                listDir(dir)
+                    .filter { it.startsWith("overlap.") }
+                    .map { "$it: ${readText(joinPath(dir, it))}" }
             assertEquals(emptyList(), overlaps, "two processes held the lock")
         }
 
