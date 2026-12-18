@@ -169,8 +169,14 @@ class GitHubSource internal constructor(
         // is a name match, and an unbounded number of name matches is an unbounded number of downloads.
         val candidates =
             release.assets
-                .sortedBy { sidecarTarget(it.name) != wanted }
                 .filter { sidecarTarget(it.name) != null || isAggregateChecksumFile(it.name) }
+                .sortedBy {
+                    when {
+                        sidecarTarget(it.name) == wanted -> 0
+                        isAggregateChecksumFile(it.name) -> 1
+                        else -> 2
+                    }
+                }
         if (candidates.size > MAX_CHECKSUM_FETCHES) http.report.debug("stopping after the checksum-file fetch limit")
         var fetchError: KetchError? = null
         for (asset in candidates.take(MAX_CHECKSUM_FETCHES)) {
