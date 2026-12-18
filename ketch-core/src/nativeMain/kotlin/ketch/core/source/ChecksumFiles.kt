@@ -97,5 +97,5 @@ internal fun sidecarHex(
     target: String,
 ): String? {
     val parsed = parseChecksumFile(body)
-    return parsed[target] ?: parsed.values.singleOrNull() ?: words(body).firstOrNull()?.takeIf(::isSha256Hex)?.asciiLowercase()
+    return parsed[target] ?: parsed.values.singleOrNull() ?: words(body).singleOrNull()?.takeIf(::isSha256Hex)?.asciiLowercase()
 }

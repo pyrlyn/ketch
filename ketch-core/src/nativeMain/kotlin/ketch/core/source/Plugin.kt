@@ -206,9 +206,12 @@ internal fun allowedAssetUrl(url: String): Boolean {
 }
 
 private fun loopbackHost(rest: String): Boolean {
-    val authority = rest.split('/', '?', '#').first()
+    val authority = rest.split('/', '\\', '?', '#').first()
     val hostport = authority.substringAfterLast('@')
-    return hostport == "127.0.0.1" || hostport == "localhost" || hostport.startsWith("127.0.0.1:") || hostport.startsWith("localhost:")
+    val host = hostport.substringBefore(':')
+    val port = hostport.substringAfter(':', "")
+    val validPort = ':' !in hostport || (port.isNotEmpty() && port.all { it in '0'..'9' })
+    return validPort && (host == "127.0.0.1" || host == "localhost")
 }
 
 /**

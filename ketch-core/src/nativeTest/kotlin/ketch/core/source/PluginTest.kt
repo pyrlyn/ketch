@@ -18,4 +18,13 @@ class PluginTest {
         assertFalse(allowedAssetUrl("file:///etc/passwd"))
         assertFalse(allowedAssetUrl("ftp://127.0.0.1/a.bin"))
     }
+
+    @Test
+    fun rejectsBackslashAuthorityConfusionAndNonNumericLoopbackPorts() {
+        assertFalse(allowedAssetUrl("http://evil.example\\@127.0.0.1/a.bin"))
+        assertFalse(allowedAssetUrl("http://evil.example\\@localhost/a.bin"))
+        assertFalse(allowedAssetUrl("http://localhost:evil.example/a.bin"))
+        assertFalse(allowedAssetUrl("http://127.0.0.1:notaport/a.bin"))
+        assertTrue(allowedAssetUrl("http://127.0.0.1:8080/a.bin"))
+    }
 }
