@@ -16,4 +16,6 @@ fi
 bin="ketch/build/bin/${target}/releaseExecutable/ketch.${exe}"
 out="$("$bin" --version)"
 echo "$out"
-grep -qF "ketch $version" <<<"$out" || { echo "::error::--version does not report $version"; exit 1; }
+# The channel follows a middle dot. A prefix match would also accept a different patch or prerelease.
+reported="${out%$'\r'}"
+[[ "${reported%% · *}" == "ketch $version" ]] || { echo "::error::--version does not report $version"; exit 1; }

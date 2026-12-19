@@ -1,5 +1,6 @@
 package ketch.desktop.core
 
+import ketch.desktop.store.packageLink
 import ketch.wire.Answer
 import ketch.wire.Call
 import ketch.wire.Event
@@ -73,6 +74,14 @@ class ServeCoreTest {
         }
 
     @Test
+    fun theNativeCoreAcceptsTheStoresPackageLinks() =
+        serving { core ->
+            val name = "ripgrep"
+            assertEquals(name, core.value<String>(packageLink(name)))
+            assertFailsWith<CoreException> { core.call(Call.PackageForLink("ketch://install/$name")) }
+        }
+
+    @Test
     fun aLocalInstallReportsItsStepsAndReturnsWhatItPlaced() =
         serving { core ->
             val program = dir.resolve("hello")
@@ -130,6 +139,25 @@ class ServeCoreTest {
             withTimeout(2.seconds) { stopped.await() }
             assertTrue(leftover.exists(), "a cancel is no consent")
             assertEquals(root.toString(), core.value<String>(Call.Root), "the core still serves")
+        }
+
+    @Test
+    fun startupDrainsDiagnosticsBeforeTheGreeting() =
+        runBlocking {
+            // The watchdog makes a blocked pipe fail the handshake instead of hanging the suite.
+            val watchdogSeconds = 5
+            val diagnosticBytes = 1024 * 1024
+            val fake =
+                script(
+                    """
+                    (sleep $watchdogSeconds >/dev/null 2>&1 && echo timeout) &
+                    watchdog=$!
+                    dd if=/dev/zero bs=$diagnosticBytes count=1 >&2 || exit 1
+                    echo '{"type":"hello","protocol":1,"version":"ready"}'
+                    kill "${'$'}watchdog"
+                    """.trimIndent(),
+                )
+            ServeCore.start(fake).use { assertEquals("ready", it.version) }
         }
 
     @Test

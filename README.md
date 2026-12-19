@@ -39,6 +39,8 @@ ketch uninstall repo         # remove it again
 
 `ketch --help` and `ketch <command> --help` list every option. The command set also includes `update`, `outdated`, `info`, `search`, `pin`, `rollback`, `doctor`, `self`, and others.
 
+Search trims Unicode whitespace. The CLI rejects an empty query, while an empty desktop search browses known packages.
+
 ## Documentation
 
 - [Building](docs/building.md): toolchain, mise setup and tasks, shared builds, Gradle and packaging, tests.
@@ -54,7 +56,7 @@ links and smoke-tests the macOS arm64, Linux x64 and Windows x64 binaries, and c
 `v<VERSION>` on that main commit with the tarballs, their `.sha256` files and `SHA256SUMS`;
 publishing the draft creates the tag. It refuses a version whose tag already exists. The pipeline
 (`.github/workflows/ci.yml`, check `pipeline / gate`) builds and tests Linux first, then macOS and
-Windows in parallel, on every push, pull request and manual dispatch.
+Windows in parallel. It runs on pushes to `main`, pull requests and manual dispatches.
 
 ## License
 

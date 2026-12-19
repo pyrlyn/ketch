@@ -38,6 +38,7 @@ import ketch.core.shell.installHere
 import ketch.core.source.SourceRegistry
 import ketch.core.state.Lock
 import ketch.core.state.State
+import ketch.core.text.rustTrim
 import ketch.wire.Changelog
 import ketch.wire.Check
 import ketch.wire.HistoryEvent
@@ -116,7 +117,7 @@ class KetchCore(
         cancel: Cancel? = null,
     ): SearchResults =
         failing {
-            val wanted = query.trim()
+            val wanted = query.rustTrim()
             val most = limit.coerceAtLeast(0)
             val op = operation(listener, null, cancel)
             val cx = op.ctx()

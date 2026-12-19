@@ -43,6 +43,14 @@ class CliTest {
     }
 
     @Test
+    fun searchRejectsUnicodeWhitespaceWithoutConsultingSources() {
+        val nextLine = "\u0085"
+        val out = ketchBare("--root", temp.path.toString(), "search", nextLine, "--limit", "0")
+        assertFalse(out.success, "$out")
+        assertTrue("nothing to search for" in out.stderr, out.stderr)
+    }
+
+    @Test
     fun selfVersionMarksPreview() {
         val out = ketchBare("self", "version")
         assertTrue(out.success, "$out")
