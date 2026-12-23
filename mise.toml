@@ -62,7 +62,7 @@ description = "macOS arm64 tests, lint and the release link (CI)"
 run = "./gradlew macosArm64Test ktlintCheck detekt :ketch:linkReleaseExecutableMacosArm64 --console=plain"
 [tasks.ci-windows]
 description = "Windows x64 tests and the release link (CI); ktlint is skipped on this host"
-run = "./gradlew mingwX64Test :ketch:linkReleaseExecutableMingwX64 -x ktlintCheck --console=plain"
+run = "scripts/ci/prepare-conan-home.sh && ./gradlew mingwX64Test :ketch:linkReleaseExecutableMingwX64 -x ktlintCheck --console=plain"
 [tasks.smoke]
 description = "Check that the release CLI reports the project version (args: target [exe])"
 run = "scripts/ci/smoke.sh"

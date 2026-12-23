@@ -285,8 +285,13 @@ private fun replaceStale(
     try {
         removeFile(path)
     } catch (e: FsException) {
-        if (e.kind == FsException.Kind.NotFound) return Reclaim.Again
-        throw e
+        // NotFound: gone between judge and remove. PermissionDenied: on Windows the previous holder
+        // may still have the file open (delete pending). Retry rather than fail the acquire.
+        return if (e.kind == FsException.Kind.NotFound || e.kind == FsException.Kind.PermissionDenied) {
+            Reclaim.Again
+        } else {
+            throw e
+        }
     }
     return if (createExclusive(path, me)) Reclaim.Taken else Reclaim.Again
 }

@@ -6,6 +6,11 @@ runs:
   using: composite
   steps:
     - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d
+    # Conan 2 creates ~/.conan2/p on first use; two parallel `conan install` tasks racing that
+    # mkdir fail on Windows with WinError 183. Create the store before Gradle starts them.
+    - name: Prepare Conan package store
+      shell: bash
+      run: scripts/ci/prepare-conan-home.sh
     - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
       with:
