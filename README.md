@@ -62,3 +62,11 @@ Windows in parallel. It runs on pushes to `main`, pull requests and manual dispa
 
 No license file is present in this repository. Desktop package metadata records
 `GPL-3.0-or-later OR royalty-free OR commercial licence`.
+
+## SonarCloud
+
+CI-based static analysis runs with the organization-provided `SONAR_TOKEN` on
+main pushes and same-repository non-Dependabot pull requests. Automatic Analysis
+must be disabled before enabling this workflow. Fork PRs are not given the token.
+No coverage report is imported; existing test gates remain independent.
+Kotlin source is analyzed without claiming native platform test coverage.
