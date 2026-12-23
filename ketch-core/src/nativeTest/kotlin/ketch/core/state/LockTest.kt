@@ -158,6 +158,24 @@ class LockTest {
             assertEquals("1", readText(path))
         }
 
+    @Test
+    fun aLeftoverCriticalSectionMarkerFromThisProcessIsReclaimed(): Unit =
+        withTempDir { dir ->
+            val inside = joinPath(dir, "inside")
+            write(inside, me.toString())
+            assertTrue(claimInside(inside, me))
+            assertEquals(me.toString(), readText(inside))
+        }
+
+    @Test
+    fun aForeignCriticalSectionMarkerIsOverlap(): Unit =
+        withTempDir { dir ->
+            val inside = joinPath(dir, "inside")
+            write(inside, "999999")
+            assertFalse(claimInside(inside, me))
+            assertEquals("999999", readText(inside))
+        }
+
     /** Run by [processesNeverHoldTheLockTogether] in child processes; a plain test run finds no variable and does nothing. */
     @Test
     fun lockContender() {
@@ -175,10 +193,7 @@ class LockTest {
                 }
             var simulatedCrash = false
             try {
-                try {
-                    createNew(inside, me.toString().encodeToByteArray())
-                } catch (e: FsException) {
-                    if (e.kind != FsException.Kind.AlreadyExists) throw e
+                if (!claimInside(inside, me)) {
                     val observedLock = runCatching { readText(lock) }.getOrNull()
                     val observedInside = runCatching { readText(inside) }.getOrNull()
                     write(joinPath(dir, "overlap.$me"), "round=$round lock=$observedLock inside=$observedInside")
@@ -187,7 +202,9 @@ class LockTest {
                 try {
                     usleep(HOLD_MICROS)
                 } finally {
-                    removeFile(inside)
+                    // Wait until the name is gone: on Windows a delete-pending file still occupies
+                    // the path, and the next holder would see it as overlap.
+                    removeUntilGone(inside)
                 }
                 if (round % CRASH_EVERY == 0) {
                     // A crash: the file stays behind naming a pid that is gone, and every other contender judges it
@@ -200,6 +217,41 @@ class LockTest {
             } finally {
                 if (!simulatedCrash) held.close()
             }
+        }
+    }
+
+    /**
+     * Place [inside] naming [me]. True when this process created it. A leftover that still names us
+     * (Windows delete-pending after our last round) is removed and retried, not reported as overlap.
+     */
+    private fun claimInside(
+        inside: Path,
+        me: Long,
+    ): Boolean {
+        var claimed = false
+        repeat(INSIDE_RETRIES) {
+            if (claimed) return@repeat
+            try {
+                createNew(inside, me.toString().encodeToByteArray())
+                claimed = true
+            } catch (e: FsException) {
+                if (e.kind != FsException.Kind.AlreadyExists) throw e
+                val observed = runCatching { readText(inside) }.getOrNull()
+                if (observed != me.toString()) return false
+                runCatching { removeFile(inside) }
+                usleep(INSIDE_RETRY_MICROS)
+            }
+        }
+        return claimed
+    }
+
+    private fun removeUntilGone(path: Path) {
+        runCatching { removeFile(path) }
+        var waits = 0
+        while (exists(path) && waits < INSIDE_GONE_WAITS) {
+            usleep(INSIDE_RETRY_MICROS)
+            waits++
+            runCatching { removeFile(path) }
         }
     }
 
@@ -235,6 +287,9 @@ class LockTest {
         const val ROUNDS = 150
         const val CRASH_EVERY = 7
         const val HOLD_MICROS = 300u
+        const val INSIDE_RETRIES = 50
+        const val INSIDE_GONE_WAITS = 200
+        const val INSIDE_RETRY_MICROS = 1_000u
         const val OTHER_PID = 999_998L
     }
 }
