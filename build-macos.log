@@ -1,0 +1,1111 @@
+Calculating task graph as no cached configuration is available for tasks: build
+> Task :shared-settings:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-settings:settings-plugin:compileKotlin UP-TO-DATE
+> Task :shared-settings:settings-plugin:compileJava NO-SOURCE
+> Task :shared-settings:settings-plugin:pluginDescriptors UP-TO-DATE
+> Task :shared-settings:settings-plugin:processResources UP-TO-DATE
+> Task :shared-settings:settings-plugin:classes UP-TO-DATE
+> Task :shared-settings:settings-plugin:jar UP-TO-DATE
+> Task :shared-settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-settings:genVersions UP-TO-DATE
+> Task :shared-settings:compileKotlin UP-TO-DATE
+> Task :shared-settings:compileJava NO-SOURCE
+> Task :shared-settings:pluginDescriptors UP-TO-DATE
+> Task :shared-settings:processResources UP-TO-DATE
+> Task :shared-settings:classes UP-TO-DATE
+> Task :shared-settings:jar UP-TO-DATE
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+> Task :kotlin-adwaita:adwaita:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kotlin-adwaita:adwaita:generateComposeResClass SKIPPED
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-snapshot:snapshot:kmpPartiallyResolvedDependenciesChecker
+> Task :ketch-wire:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:http:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-snapshot:snapshot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-adwaita:adwaita:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:http:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-fluent:fluent:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:toml-aot:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-fluent:fluent:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-kit:yaml-aot:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-adwaita:adwaita:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-adwaita:adwaita:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-kit:yaml-aot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-fluent:fluent:checkJvmMainComposeLibrariesCompatibility
+> Task :kotlin-adwaita:adwaita:checkJvmMainComposeLibrariesCompatibility
+> Task :kotlin-glass:glass:checkJvmMainComposeLibrariesCompatibility
+> Task :kotlin-kit:toml-aot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:http-ktor:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-glass:glass:kmpPartiallyResolvedDependenciesChecker
+> Task :ketch-wire:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:http-ktor:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-glass:glass:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:toml:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-fluent:fluent:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:toml:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-fluent:fluent:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-glass:glass:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-glass:glass:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-fluent:fluent:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kotlin-fluent:fluent:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kotlin-fluent:fluent:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-fluent:fluent:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-fluent:fluent:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :kotlin-glass:glass:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kotlin-fluent:fluent:generateResourceAccessorsForJvmMain SKIPPED
+> Task :kotlin-glass:glass:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kotlin-fluent:fluent:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :kotlin-fluent:fluent:generateComposeResClass SKIPPED
+> Task :kotlin-glass:glass:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-fluent:fluent:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kotlin-glass:glass:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-glass:glass:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :kotlin-glass:glass:generateResourceAccessorsForJvmMain SKIPPED
+> Task :kotlin-glass:glass:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :kotlin-glass:glass:generateComposeResClass SKIPPED
+> Task :kotlin-glass:glass:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kotlin-fluent:fluent:assembleJvmMainResources
+> Task :kotlin-kit:db-room:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:archive:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:archive:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:archive:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-fluent:fluent:jvmProcessResources
+> Task :kotlin-fluent:fluent:processJvmMainResources SKIPPED
+> Task :kotlin-kit:http:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:db:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:process:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:process:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:db:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:db:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:process:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :desktop:generateComposeResClass
+> Task :kotlin-kit:semver:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:semver:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain
+> Task :kotlin-kit:db-sqldelight:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:toml-aot:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:fs:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:db-sqldelight:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:db-sqldelight:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:yaml-aot:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:db-room:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:db-room:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:http:downloadKotlinNativeDistribution
+> Task :kotlin-kit:db:downloadKotlinNativeDistribution
+> Task :kotlin-kit:toml:downloadKotlinNativeDistribution
+> Task :kotlin-kit:http-ktor:downloadKotlinNativeDistribution
+> Task :kotlin-kit:fs:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:fs:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:toml-aot:downloadKotlinNativeDistribution
+> Task :kotlin-kit:archive:downloadKotlinNativeDistribution
+> Task :kotlin-kit:toml:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:process:downloadKotlinNativeDistribution
+> Task :kotlin-kit:semver:downloadKotlinNativeDistribution
+> Task :kotlin-kit:http-ktor:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:semver:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:icons:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:icons:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:cli:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:db-sqldelight:downloadKotlinNativeDistribution
+> Task :kotlin-kit:cli:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:icons:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:db-room:downloadKotlinNativeDistribution
+> Task :kotlin-kit:fs:mingwX64MetadataElements
+> Task :kotlin-kit:yaml-aot:mingwX64MetadataElements
+> Task :kotlin-kit:db:generateProjectStructureMetadata
+> Task :kotlin-kit:http:generateProjectStructureMetadata
+> Task :kotlin-kit:yaml-aot:downloadKotlinNativeDistribution
+> Task :kotlin-kit:db-sqldelight:mingwX64MetadataElements
+> Task :kotlin-kit:http:commonizeNativeDistribution
+> Task :kotlin-snapshot:snapshot:downloadKotlinNativeDistribution
+> Task :kotlin-kit:fs:downloadKotlinNativeDistribution
+> Task :kotlin-kit:http:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:icons:downloadKotlinNativeDistribution
+> Task :kotlin-kit:cli:downloadKotlinNativeDistribution
+> Task :kotlin-kit:yaml-aot:generateProjectStructureMetadata
+> Task :kotlin-kit:db:mingwX64MetadataElements
+> Task :kotlin-kit:db:macosArm64MetadataElements
+> Task :kotlin-kit:toml-aot:mingwX64MetadataElements
+> Task :kotlin-kit:db:commonizeNativeDistribution
+> Task :kotlin-kit:db:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:http:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:db:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:db:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:db:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:commonizeNativeDistribution
+> Task :kotlin-kit:db-sqldelight:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:linuxArm64MetadataElements
+> Task :kotlin-kit:db:linuxX64MetadataElements
+> Task :kotlin-kit:db-sqldelight:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:http:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:http:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:db:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:db-sqldelight:generateProjectStructureMetadata
+> Task :kotlin-kit:db-sqldelight:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:process:mingwX64MetadataElements
+> Task :kotlin-kit:archive:macosArm64MetadataElements
+> Task :kotlin-kit:db-sqldelight:macosArm64MetadataElements
+> Task :kotlin-kit:toml:mingwX64MetadataElements
+> Task :kotlin-kit:toml-aot:commonizeNativeDistribution
+> Task :kotlin-kit:toml-aot:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml-aot:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:db:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:db:metadataCommonMainClasses
+> Task :kotlin-kit:db:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:db:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:db:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:http:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:http:metadataCommonMainClasses
+> Task :kotlin-kit:http:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:http:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:http:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:http:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:http:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:http:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:db:allMetadataJar
+> Task :kotlin-kit:http:allMetadataJar
+> Task :kotlin-kit:toml-aot:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml-aot:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:toml-aot:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:toml-aot:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml-aot:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml-aot:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:toml-aot:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml-aot:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml-aot:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:toml-aot:generateProjectStructureMetadata
+> Task :kotlin-kit:toml-aot:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:toml-aot:macosArm64MetadataElements
+> Task :kotlin-kit:db-sqldelight:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:toml:commonizeNativeDistribution
+> Task :kotlin-kit:toml:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:db-sqldelight:metadataCommonMainClasses
+> Task :kotlin-kit:db-sqldelight:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:db-sqldelight:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:db-sqldelight:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:db-sqldelight:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:db-sqldelight:allMetadataJar
+> Task :kotlin-kit:db-sqldelight:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:toml:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:toml:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:toml:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:toml:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:toml:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:semver:mingwX64MetadataElements
+> Task :kotlin-kit:http:macosArm64MetadataElements
+> Task :kotlin-kit:http:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:http-ktor:generateProjectStructureMetadata
+> Task :kotlin-kit:process:macosArm64MetadataElements
+> Task :kotlin-kit:semver:generateProjectStructureMetadata
+> Task :kotlin-kit:db-native:mingwX64MetadataElements
+> Task :kotlin-kit:yaml-aot:macosArm64MetadataElements
+> Task :kotlin-kit:http-ktor:commonizeNativeDistribution
+> Task :kotlin-kit:toml-aot:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:toml-aot:metadataCommonMainClasses
+> Task :kotlin-kit:toml-aot:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml-aot:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:toml-aot:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml-aot:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:toml-aot:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml-aot:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:toml-aot:allMetadataJar
+> Task :kotlin-kit:toml-aot:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:http:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:http:linuxArm64MetadataElements
+> Task :kotlin-kit:http:linuxX64MetadataElements
+> Task :kotlin-kit:http:mingwX64MetadataElements
+> Task :kotlin-kit:http-ktor:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http-ktor:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http-ktor:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http-ktor:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http-ktor:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http-ktor:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:http-ktor:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:http-ktor:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml:generateProjectStructureMetadata
+> Task :kotlin-kit:toml:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:toml:metadataCommonMainClasses
+> Task :kotlin-kit:toml:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:toml:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:toml:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:toml:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:semver:macosArm64MetadataElements
+> Task :kotlin-kit:toml:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:http-ktor:mingwX64MetadataElements
+> Task :kotlin-kit:yaml-aot:commonizeNativeDistribution
+> Task :kotlin-kit:yaml-aot:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:yaml-aot:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:yaml-aot:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:yaml-aot:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:toml:allMetadataJar
+> Task :kotlin-kit:semver:commonizeNativeDistribution
+> Task :kotlin-kit:semver:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:semver:transformCommonMainDependenciesMetadata
+
+> Task :kotlin-kit:archive:conanInstallMacosArm64
+Using lockfile: '/Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conan.lock'
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.libcxx=libc++
+compiler.version=17
+os=Macos
+
+Profile build:
+[settings]
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.libcxx=libc++
+compiler.version=17
+os=Macos
+
+
+======== Computing dependency graph ========
+Graph root
+    conanfile.txt: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conanfile.txt
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321 - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c - Cache
+
+======== Computing necessary packages ========
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321:108259d26cd1c5b7446cc2116b19e9c0ac0c200d#a2d1be11a5f656c23339e02cb4b35dc8 - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c:1d49bda7fc00946b73be187a817778817aefec25#2e22732938aeac1a2178111e108cecb9 - Cache
+
+======== Installing packages ========
+bzip2/1.0.8: Already installed! (1 of 2)
+xz_utils/5.8.4: Already installed! (2 of 2)
+WARN: deprecated: Usage of deprecated Conan 1.X features that will be removed in Conan 2.X:
+WARN: deprecated:     'cpp_info.names' used in: bzip2/1.0.8
+WARN: deprecated:     'cpp_info.build_modules' used in: bzip2/1.0.8
+WARN: deprecated:     'env_info' used in: bzip2/1.0.8
+
+======== Finalizing install (deploy, generators) ========
+conanfile.txt: Conan built-in pkg deployer to /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/macosArm64/direct_deploy
+
+> Task :kotlin-kit:http-ktor:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:semver:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:http-ktor:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:http-ktor:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:yaml-aot:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:yaml-aot:metadataCommonMainClasses
+> Task :kotlin-kit:yaml-aot:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:yaml-aot:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:yaml-aot:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:yaml-aot:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:yaml-aot:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:yaml-aot:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:yaml-aot:allMetadataJar
+> Task :kotlin-kit:semver:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:semver:metadataCommonMainClasses
+> Task :kotlin-kit:http-ktor:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:semver:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:semver:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:semver:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:semver:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:semver:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:semver:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:semver:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:semver:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:semver:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:semver:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:semver:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:semver:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:semver:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:semver:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:semver:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:yaml-aot:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:semver:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:toml:macosArm64MetadataElements
+> Task :kotlin-kit:archive:mingwX64MetadataElements
+
+> Task :kotlin-kit:archive:conanInstallMacosArm64
+>>> Generate step for conanfile.txt
+Generators folder: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/macosArm64/generators
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+
+> Task :kotlin-kit:db-room:macosArm64MetadataElements
+> Task :kotlin-kit:http-ktor:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:http-ktor:metadataCommonMainClasses
+> Task :kotlin-kit:semver:allMetadataJar
+> Task :kotlin-kit:http-ktor:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:http-ktor:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:http-ktor:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:http-ktor:macosArm64MetadataElements
+> Task :kotlin-kit:http-ktor:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:fs:macosArm64MetadataElements
+> Task :kotlin-kit:http-ktor:compileLinuxMainKotlinMetadata
+> Task :kotlin-kit:http-ktor:metadataLinuxMainClasses
+> Task :kotlin-kit:http-ktor:allMetadataJar
+> Task :kotlin-kit:http-ktor:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:process:commonizeNativeDistribution
+> Task :kotlin-kit:process:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:process:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:process:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:process:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:process:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:process:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:process:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:process:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:process:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:process:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:process:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:process:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:archive:generateProjectStructureMetadata
+> Task :kotlin-kit:fs:cinteropMtimeMacosArm64
+> Task :kotlin-kit:fs:cinteropMtimeLinuxArm64
+> Task :kotlin-kit:process:cinteropSpawnMacosArm64
+> Task :kotlin-adwaita:adwaita:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-adwaita:adwaita:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kotlin-kit:process:cinteropSpawnLinuxArm64
+> Task :kotlin-adwaita:adwaita:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kotlin-adwaita:adwaita:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kotlin-adwaita:adwaita:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :kotlin-adwaita:adwaita:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :kotlin-adwaita:adwaita:generateResourceAccessorsForJvmMain SKIPPED
+> Task :kotlin-adwaita:adwaita:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :kotlin-adwaita:adwaita:assembleJvmMainResources
+> Task :kotlin-adwaita:adwaita:jvmProcessResources
+> Task :kotlin-adwaita:adwaita:processJvmMainResources SKIPPED
+> Task :kotlin-kit:fs:commonizeNativeDistribution
+> Task :kotlin-kit:fs:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:fs:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:fs:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:fs:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:fs:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:fs:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:fs:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:fs:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:fs:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:fs:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:fs:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:fs:generateProjectStructureMetadata
+> Task :kotlin-kit:fs:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:process:generateProjectStructureMetadata
+> Task :kotlin-kit:process:cinteropSpawn_winMingwX64
+
+> Task :kotlin-kit:archive:conanInstallLinuxX64
+Using lockfile: '/Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conan.lock'
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+compiler=gcc
+compiler.libcxx=libstdc++11
+compiler.version=13
+os=Linux
+
+Profile build:
+[settings]
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.libcxx=libc++
+compiler.version=17
+os=Macos
+
+
+======== Computing dependency graph ========
+Graph root
+    conanfile.txt: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conanfile.txt
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321 - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c - Cache
+
+======== Computing necessary packages ========
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321:432d7695adc526147073285e155d2ca0340bc76d#133f71a59b79de7c74a2c3af9cb9bc7b - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c:78c980ab7932a21bec49ac20129c07ae443f4f19#d9d4587cf97a669f46e7992e4288ac73 - Cache
+
+======== Installing packages ========
+bzip2/1.0.8: Already installed! (1 of 2)
+xz_utils/5.8.4: Already installed! (2 of 2)
+WARN: deprecated: Usage of deprecated Conan 1.X features that will be removed in Conan 2.X:
+WARN: deprecated:     'cpp_info.names' used in: bzip2/1.0.8
+WARN: deprecated:     'cpp_info.build_modules' used in: bzip2/1.0.8
+WARN: deprecated:     'env_info' used in: bzip2/1.0.8
+
+======== Finalizing install (deploy, generators) ========
+conanfile.txt: Conan built-in pkg deployer to /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/linuxX64/direct_deploy
+>>> Generate step for conanfile.txt
+Generators folder: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/linuxX64/generators
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+
+> Task :kotlin-kit:archive:cinteropCodecsLinuxArm64
+> Task :kotlin-snapshot:snapshot:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:db:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:toml:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:toml-aot:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:semver:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:yaml-aot:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-snapshot:snapshot:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:archive:commonizeNativeDistribution
+> Task :kotlin-kit:archive:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:archive:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:archive:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:archive:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:archive:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:archive:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:archive:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:fs:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:toml-aot:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:fs:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:yaml-aot:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:archive:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:db-sqldelight:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:semver:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:http-ktor:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:process:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:toml:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:db-sqldelight:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:archive:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:icons:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:icons:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:icons:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:icons:commonizeNativeDistribution
+> Task :kotlin-kit:icons:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:icons:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:icons:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:icons:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:cli:mingwX64MetadataElements
+> Task :kotlin-kit:db-room:compileKotlinMacosArm64 FROM-CACHE
+> Task :kotlin-kit:icons:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:icons:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:icons:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:cli:macosArm64MetadataElements
+> Task :kotlin-kit:icons:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:icons:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:cli:generateProjectStructureMetadata
+> Task :kotlin-kit:cli:commonizeNativeDistribution
+> Task :kotlin-kit:icons:mingwX64MetadataElements
+> Task :kotlin-kit:cli:metadataCommonMainProcessResources NO-SOURCE
+> Task :kotlin-kit:cli:metadataNativeMainProcessResources NO-SOURCE
+> Task :kotlin-kit:cli:metadataUnixMainProcessResources NO-SOURCE
+> Task :kotlin-kit:cli:metadataLinuxMainProcessResources NO-SOURCE
+> Task :kotlin-kit:cli:transformCommonMainCInteropDependenciesMetadata
+> Task :kotlin-kit:cli:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:cli:transformNativeMainCInteropDependenciesMetadata
+> Task :kotlin-kit:icons:macosArm64MetadataElements
+> Task :kotlin-kit:cli:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:cli:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:cli:transformUnixMainCInteropDependenciesMetadata
+> Task :kotlin-kit:cli:transformLinuxMainCInteropDependenciesMetadata
+> Task :kotlin-kit:cli:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:icons:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:cli:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :kotlin-kit:archive:transformCommonMainDependenciesMetadata
+> Task :kotlin-kit:process:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:fs:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:archive:transformNativeMainDependenciesMetadata
+> Task :kotlin-kit:archive:transformUnixMainDependenciesMetadata
+> Task :kotlin-kit:archive:transformLinuxMainDependenciesMetadata
+> Task :kotlin-kit:toml:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:db-native:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:http:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:yaml-aot:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:icons:generateProjectStructureMetadata
+> Task :kotlin-kit:db:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-glass:glass:compileKotlinJvm
+> Task :kotlin-glass:glass:compileJvmMainJava NO-SOURCE
+> Task :kotlin-glass:glass:assembleJvmMainResources
+> Task :kotlin-glass:glass:jvmProcessResources
+> Task :kotlin-glass:glass:processJvmMainResources SKIPPED
+> Task :kotlin-glass:glass:jvmMainClasses
+> Task :kotlin-glass:glass:jvmJar
+> Task :kotlin-kit:icons:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:icons:metadataCommonMainClasses
+> Task :kotlin-kit:icons:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:icons:metadataNativeMainClasses UP-TO-DATE
+> Task :kotlin-kit:icons:compileUnixMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:icons:metadataUnixMainClasses UP-TO-DATE
+> Task :kotlin-kit:icons:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:icons:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:icons:allMetadataJar
+> Task :kotlin-kit:icons:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:fs:cinteropWinMingwX64
+
+> Task :kotlin-kit:archive:conanInstallMingwX64
+Using lockfile: '/Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conan.lock'
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+compiler=gcc
+compiler.exception=seh
+compiler.libcxx=libstdc++11
+compiler.threads=posix
+compiler.version=9
+os=Windows
+[platform_tool_requires]
+cmake/3.31.12
+[conf]
+tools.build:cflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2']
+tools.build:compiler_executables={'c': '/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang', 'cpp': '/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++'}
+tools.build:exelinkflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2', '-fuse-ld=lld']
+tools.build:sharedlinkflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2', '-fuse-ld=lld']
+tools.build:sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2
+tools.cmake.cmaketoolchain:extra_variables={'CMAKE_RANLIB': 'true'}
+tools.cmake.cmaketoolchain:system_name=Windows
+tools.cmake.cmaketoolchain:system_processor=AMD64
+[buildenv]
+AR=/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/llvm-ar
+
+Profile build:
+[settings]
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.libcxx=libc++
+compiler.version=17
+os=Macos
+
+
+======== Computing dependency graph ========
+Graph root
+    conanfile.txt: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/conanfile.txt
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321 - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c - Cache
+Build requirements
+    cmake/3.31.12#platform - Platform
+
+======== Computing necessary packages ========
+Requirements
+    bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321:b50b7006c1d5e6239cecf6f872c05d89b786f673#f1d4644d38740ec74b31fa9305c7bee5 - Cache
+    xz_utils/5.8.4#8f8f25b0e4c422a4469a6f7ead5b355c:7e16380fbfb6daa0a26caf905ce80c51fdfbc433#55109cd23b7a387439639ca30f3be3d0 - Cache
+Build requirements
+Skipped build binaries
+    cmake/3.31.12
+
+======== Installing packages ========
+bzip2/1.0.8: Already installed! (1 of 2)
+xz_utils/5.8.4: Already installed! (2 of 2)
+WARN: deprecated: Usage of deprecated Conan 1.X features that will be removed in Conan 2.X:
+WARN: deprecated:     'cpp_info.names' used in: bzip2/1.0.8
+WARN: deprecated:     'cpp_info.build_modules' used in: bzip2/1.0.8
+WARN: deprecated:     'env_info' used in: bzip2/1.0.8
+
+======== Finalizing install (deploy, generators) ========
+conanfile.txt: Conan built-in pkg deployer to /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/mingwX64/direct_deploy
+>>> Generate step for conanfile.txt
+Generators folder: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/archive/build/conan/mingwX64/generators
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.bat']
+Install finished successfully
+
+> Task :kotlin-kit:icons:compileKotlinMacosArm64
+> Task :kotlin-kit:archive:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:http:compileKotlinMacosArm64
+> Task :ketch-wire:compileKotlinJvm
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain
+> Task :desktop:generateResourceAccessorsForMain
+> Task :desktop:generateActualResourceCollectorsForMain
+> Task :ketch-wire:compileJvmMainJava NO-SOURCE
+> Task :ketch-wire:jvmProcessResources NO-SOURCE
+> Task :ketch-wire:processJvmMainResources SKIPPED
+> Task :ketch-wire:jvmMainClasses
+> Task :ketch-wire:jvmJar
+> Task :desktop:assembleMainResources
+> Task :desktop:processResources
+> Task :kotlin-kit:process:compileKotlinMacosArm64
+> Task :kotlin-kit:db-native:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:db-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:cli:compileCommonMainKotlinMetadata
+> Task :kotlin-kit:cli:metadataCommonMainClasses
+> Task :kotlin-kit:http-ktor:compileKotlinMacosArm64
+> Task :kotlin-kit:db-native:downloadKotlinNativeDistribution
+> Task :kotlin-kit:cli:compileNativeMainKotlinMetadata
+> Task :kotlin-kit:cli:metadataNativeMainClasses
+> Task :kotlin-kit:archive:cinteropCodecsLinuxX64
+> Task :kotlin-kit:toml-aot:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:http-ktor:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:semver:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:db-sqldelight:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:process:cinteropSpawnLinuxX64
+> Task :kotlin-kit:cli:compileUnixMainKotlinMetadata
+> Task :kotlin-kit:cli:metadataUnixMainClasses
+
+> Task :kotlin-kit:db-native:conanInstallMingwX64
+Using lockfile: '/Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/db-native/conan.lock'
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+compiler=gcc
+compiler.exception=seh
+compiler.libcxx=libstdc++11
+compiler.threads=posix
+compiler.version=9
+os=Windows
+[platform_tool_requires]
+cmake/3.31.12
+[conf]
+tools.build:cflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2']
+tools.build:compiler_executables={'c': '/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang', 'cpp': '/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++'}
+tools.build:exelinkflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2', '-fuse-ld=lld']
+tools.build:sharedlinkflags=['--target=x86_64-w64-mingw32', '--sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2', '-fuse-ld=lld']
+tools.build:sysroot=/Users/listepo/.konan/dependencies/msys2-mingw-w64-x86_64-2
+tools.cmake.cmaketoolchain:extra_variables={'CMAKE_RANLIB': 'true'}
+tools.cmake.cmaketoolchain:system_name=Windows
+tools.cmake.cmaketoolchain:system_processor=AMD64
+[buildenv]
+AR=/Users/listepo/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/llvm-ar
+
+Profile build:
+[settings]
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.libcxx=libc++
+compiler.version=17
+os=Macos
+
+
+======== Computing dependency graph ========
+Graph root
+    conanfile.txt: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/db-native/conanfile.txt
+Requirements
+    sqlite3/3.54.0#046b32a04208e0b8b81f45c1c18c9806 - Cache
+
+======== Computing necessary packages ========
+Requirements
+    sqlite3/3.54.0#046b32a04208e0b8b81f45c1c18c9806:1b6e92fdc555400a357e3296c9470c77cf9da876#bcdf897a621339752243ad0e3e241d25 - Cache
+
+======== Installing packages ========
+sqlite3/3.54.0: Already installed! (1 of 1)
+
+======== Finalizing install (deploy, generators) ========
+conanfile.txt: Conan built-in pkg deployer to /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/db-native/build/conan/mingwX64/direct_deploy
+>>> Generate step for conanfile.txt
+Generators folder: /Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/db-native/build/conan/mingwX64/generators
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.bat']
+Install finished successfully
+
+> Task :kotlin-kit:cli:compileLinuxMainKotlinMetadata
+> Task :kotlin-kit:cli:metadataLinuxMainClasses
+> Task :kotlin-kit:cli:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:cli:allMetadataJar
+> Task :kotlin-kit:icons:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:cli:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:cli:compileKotlinMacosArm64
+> Task :kotlin-kit:loopback:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:loopback:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlin-kit:loopback:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kotlin-kit:loopback:downloadKotlinNativeDistribution
+> Task :kotlin-kit:loopback:compileKotlinMacosArm64
+> Task :kotlin-kit:loopback:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :kotlin-kit:archive:cinteropCodecsMingwX64
+> Task :kotlin-kit:archive:cinteropCodecsMacosArm64
+> Task :kotlin-kit:semver:compileKotlinMingwX64
+> Task :kotlin-kit:icons:compileKotlinMingwX64
+> Task :kotlin-kit:http:compileKotlinMingwX64
+> Task :desktop:loadKtlintReporters FROM-CACHE
+> Task :desktop:convertXmlValueResourcesForDev NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForDev NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForDev NO-SOURCE
+> Task :desktop:generateResourceAccessorsForDev NO-SOURCE
+> Task :desktop:runKtlintCheckOverDevSourceSet NO-SOURCE
+> Task :desktop:ktlintDevSourceSetCheck SKIPPED
+> Task :desktop:runKtlintCheckOverKotlinScripts FROM-CACHE
+> Task :desktop:ktlintKotlinScriptCheck FROM-CACHE
+> Task :desktop:runKtlintCheckOverMainSourceSet FROM-CACHE
+> Task :desktop:ktlintMainSourceSetCheck FROM-CACHE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest NO-SOURCE
+> Task :desktop:runKtlintCheckOverTestSourceSet FROM-CACHE
+> Task :desktop:ktlintTestSourceSetCheck FROM-CACHE
+> Task :desktop:ktlintCheck UP-TO-DATE
+> Task :desktop:assembleTestResources
+> Task :desktop:processTestResources
+> Task :ketch:kmpPartiallyResolvedDependenciesChecker
+> Task :ketch:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ketch:downloadKotlinNativeDistribution
+> Task :ketch-core:kmpPartiallyResolvedDependenciesChecker
+> Task :ketch-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ketch-core:downloadKotlinNativeDistribution
+> Task :kotlin-kit:db:compileKotlinMingwX64
+> Task :kotlin-kit:toml-aot:compileKotlinMingwX64
+> Task :ketch-core:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :kotlin-kit:loopback:compileKotlinMingwX64
+> Task :ketch-wire:exportCrossCompilationMetadataForMacosArm64ApiElements
+> Task :ketch-wire:downloadKotlinNativeDistribution
+> Task :ketch:validateLocalSwiftPMDependencies
+> Task :ketch:computeLocalPackageDependencyInputFiles
+> Task :ketch:fingerprintSyntheticPackage
+> Task :ketch:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :ketch:serializeSwiftPMDependenciesMetadataForLockFiles
+> Task :ketch-core:serializeSwiftPMDependenciesMetadataForLockFiles
+> Task :ketch-wire:serializeSwiftPMDependenciesMetadataForLockFiles
+> Task :ketch-core:generateCommonMainStatsDatabaseInterface FROM-CACHE
+> Task :ketch:generateUmbrellaPackageIdentifierBasedResolutionForDefault SKIPPED
+> Task :ketch-wire:compileKotlinMacosArm64 FROM-CACHE
+> Task :ketch:fetchUmbrellaPackageIdentifierForDefault SKIPPED
+> Task :ketch:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :ketch:fetchSyntheticImportProjectPackages SKIPPED
+> Task :kotlin-kit:yaml-aot:compileKotlinMingwX64
+> Task :desktop:detekt
+> Task :ketch-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :ketch:fingerprintXcodebuildMacosx
+> Task :ketch:dumpXcodebuildArgsMacosx SKIPPED
+> Task :kotlin-snapshot:snapshot:compileKotlinMingwX64
+> Task :ketch-core:commonizeNativeDistribution
+> Task :ketch-core:metadataNativeMainProcessResources NO-SOURCE
+> Task :ketch:commonizeNativeDistribution
+> Task :kotlin-snapshot:snapshot:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :ketch-core:generateProjectStructureMetadata
+> Task :ketch-core:mingwX64MetadataElements
+> Task :ketch-core:macosArm64MetadataElements
+> Task :ketch-wire:metadataCommonMainProcessResources NO-SOURCE
+> Task :ketch-wire:generateProjectStructureMetadata
+> Task :ketch-wire:metadataNativeMainProcessResources NO-SOURCE
+> Task :ketch-wire:commonizeNativeDistribution
+> Task :ketch:convertSyntheticImportProjectIntoDefFileMacosx
+> Task :ketch:metadataCommonMainProcessResources NO-SOURCE
+> Task :ketch-core:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :ketch-wire:mingwX64MetadataElements
+> Task :ketch:metadataNativeMainProcessResources NO-SOURCE
+> Task :ketch-wire:macosArm64MetadataElements
+> Task :ketch-core:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :ketch-wire:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :ketch-wire:exportCrossCompilationMetadataForMingwX64ApiElements
+> Task :ketch:generateProjectStructureMetadata
+> Task :ketch:mingwX64ProcessResources NO-SOURCE
+> Task :ketch:macosArm64MetadataElements
+> Task :ketch:mingwX64MetadataElements
+> Task :ketch:macosArm64ProcessResources NO-SOURCE
+> Task :ketch:loadKtlintReporters FROM-CACHE
+> Task :ketch:runKtlintCheckOverAppleMainSourceSet NO-SOURCE
+> Task :ketch:ktlintAppleMainSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverAppleTestSourceSet NO-SOURCE
+> Task :ketch:ktlintAppleTestSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverCommonMainSourceSet NO-SOURCE
+> Task :ketch:ktlintCommonMainSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverCommonTestSourceSet NO-SOURCE
+> Task :ketch:ktlintCommonTestSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverKotlinScripts FROM-CACHE
+> Task :ketch:ktlintKotlinScriptCheck FROM-CACHE
+> Task :ketch:runKtlintCheckOverMacosArm64MainSourceSet NO-SOURCE
+> Task :ketch:ktlintMacosArm64MainSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverMacosArm64TestSourceSet NO-SOURCE
+> Task :ketch:ktlintMacosArm64TestSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverMacosMainSourceSet NO-SOURCE
+> Task :ketch:ktlintMacosMainSourceSetCheck SKIPPED
+> Task :kotlin-kit:toml:compileKotlinMingwX64
+> Task :ketch:runKtlintCheckOverMacosTestSourceSet FROM-CACHE
+> Task :ketch:runKtlintCheckOverMingwMainSourceSet FROM-CACHE
+> Task :ketch:ktlintMacosTestSourceSetCheck FROM-CACHE
+> Task :ketch:ktlintMingwMainSourceSetCheck FROM-CACHE
+> Task :ketch:runKtlintCheckOverMingwTestSourceSet FROM-CACHE
+> Task :ketch:runKtlintCheckOverMingwX64FakesSourceSet FROM-CACHE
+> Task :ketch:ktlintMingwX64FakesSourceSetCheck FROM-CACHE
+> Task :ketch:runKtlintCheckOverMingwX64MainSourceSet NO-SOURCE
+> Task :ketch:ktlintMingwX64MainSourceSetCheck SKIPPED
+> Task :ketch:runKtlintCheckOverMingwX64TestSourceSet NO-SOURCE
+> Task :ketch:ktlintMingwX64TestSourceSetCheck SKIPPED
+> Task :ketch:ktlintMingwTestSourceSetCheck FROM-CACHE
+> Task :ketch-wire:transformCommonMainDependenciesMetadata
+> Task :ketch:runKtlintCheckOverNativeMainSourceSet FROM-CACHE
+> Task :ketch:runKtlintCheckOverNativeTestSourceSet FROM-CACHE
+> Task :ketch:ktlintNativeMainSourceSetCheck FROM-CACHE
+> Task :ketch:ktlintNativeTestSourceSetCheck FROM-CACHE
+> Task :ketch-wire:transformNativeMainDependenciesMetadata
+> Task :ketch:runKtlintCheckOverUnixTestSourceSet FROM-CACHE
+> Task :ketch:ktlintUnixTestSourceSetCheck FROM-CACHE
+> Task :ketch-core:macosArm64ProcessResources NO-SOURCE
+> Task :ketch-core:mingwX64ProcessResources NO-SOURCE
+> Task :ketch:runKtlintCheckOverUnixMainSourceSet FROM-CACHE
+> Task :ketch:ktlintUnixMainSourceSetCheck FROM-CACHE
+> Task :ketch:ktlintCheck UP-TO-DATE
+> Task :ketch-core:loadKtlintReporters FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverAppleMainSourceSet NO-SOURCE
+> Task :ketch-core:ktlintAppleMainSourceSetCheck SKIPPED
+> Task :ketch-core:runKtlintCheckOverAppleTestSourceSet NO-SOURCE
+> Task :ketch-core:ktlintAppleTestSourceSetCheck SKIPPED
+> Task :kotlin-kit:http-ktor:compileKotlinMingwX64
+> Task :kotlin-kit:process:compileKotlinMingwX64
+> Task :ketch-core:runKtlintCheckOverKotlinScripts FROM-CACHE
+> Task :kotlin-kit:db-sqldelight:compileKotlinMingwX64
+> Task :ketch-core:runKtlintCheckOverMacosArm64MainSourceSet NO-SOURCE
+> Task :ketch-core:ktlintMacosArm64MainSourceSetCheck SKIPPED
+> Task :ketch-core:runKtlintCheckOverMacosArm64TestSourceSet NO-SOURCE
+> Task :ketch-core:ktlintMacosArm64TestSourceSetCheck SKIPPED
+> Task :kotlin-kit:db-native:cinteropSqliteMingwX64
+> Task :ketch-core:ktlintKotlinScriptCheck FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverMacosMainSourceSet FROM-CACHE
+> Task :ketch-core:ktlintMacosMainSourceSetCheck FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverMacosTestSourceSet FROM-CACHE
+> Task :ketch-core:ktlintMacosTestSourceSetCheck FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverMingwMainSourceSet FROM-CACHE
+> Task :ketch-core:ktlintMingwMainSourceSetCheck FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverMingwX64MainSourceSet NO-SOURCE
+> Task :ketch-core:ktlintMingwX64MainSourceSetCheck SKIPPED
+> Task :ketch-core:runKtlintCheckOverMingwX64TestSourceSet NO-SOURCE
+> Task :ketch-core:ktlintMingwX64TestSourceSetCheck SKIPPED
+> Task :ketch-core:runKtlintCheckOverCommonTestSourceSet FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverMingwTestSourceSet FROM-CACHE
+> Task :ketch-core:ktlintMingwTestSourceSetCheck FROM-CACHE
+> Task :ketch-core:ktlintCommonTestSourceSetCheck FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverUnixMainSourceSet FROM-CACHE
+> Task :ketch-core:ktlintUnixMainSourceSetCheck FROM-CACHE
+> Task :ketch:detekt
+> Task :ketch-core:validateLocalSwiftPMDependencies
+> Task :ketch-core:computeLocalPackageDependencyInputFiles
+> Task :ketch-core:fingerprintSyntheticPackage
+> Task :ketch-core:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :ketch-core:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :ketch-core:fetchSyntheticImportProjectPackages SKIPPED
+> Task :ketch-core:fingerprintXcodebuildMacosx
+> Task :ketch-core:dumpXcodebuildArgsMacosx SKIPPED
+> Task :ketch-core:convertSyntheticImportProjectIntoDefFileMacosx
+> Task :ketch-core:runKtlintCheckOverUnixTestSourceSet FROM-CACHE
+> Task :ketch-core:ktlintUnixTestSourceSetCheck FROM-CACHE
+> Task :ketch-core:transformCommonMainDependenciesMetadata
+> Task :ketch-core:runKtlintCheckOverNativeTestSourceSet FROM-CACHE
+> Task :ketch-core:ktlintNativeTestSourceSetCheck FROM-CACHE
+> Task :ketch-wire:compileCommonMainKotlinMetadata
+> Task :ketch-wire:metadataCommonMainClasses
+> Task :ketch-wire:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :ketch-wire:metadataNativeMainClasses UP-TO-DATE
+> Task :ketch-wire:allMetadataJar
+> Task :ketch-wire:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:archive:compileKotlinMingwX64
+> Task :ketch-wire:mingwX64ProcessResources NO-SOURCE
+> Task :ketch-wire:macosArm64ProcessResources NO-SOURCE
+> Task :ketch-wire:macosArm64MainKlibrary UP-TO-DATE
+> Task :ketch-wire:jvmTestProcessResources NO-SOURCE
+> Task :ketch-wire:processJvmTestResources SKIPPED
+> Task :ketch-wire:loadKtlintReporters FROM-CACHE
+> Task :ketch-wire:runKtlintCheckOverAppleMainSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintAppleMainSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverAppleTestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintAppleTestSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverCommonMainSourceSet FROM-CACHE
+> Task :ketch-wire:ktlintCommonMainSourceSetCheck FROM-CACHE
+> Task :ketch-wire:runKtlintCheckOverCommonTestSourceSet FROM-CACHE
+> Task :ketch-wire:ktlintCommonTestSourceSetCheck FROM-CACHE
+> Task :ketch-wire:runKtlintCheckOverJvmMainSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintJvmMainSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverJvmTestSourceSet FROM-CACHE
+> Task :ketch-wire:ktlintJvmTestSourceSetCheck FROM-CACHE
+> Task :ketch-wire:runKtlintCheckOverKotlinScripts FROM-CACHE
+> Task :ketch-wire:ktlintKotlinScriptCheck FROM-CACHE
+> Task :kotlin-kit:cli:compileKotlinMingwX64
+> Task :ketch-wire:runKtlintCheckOverMacosArm64MainSourceSet NO-SOURCE
+> Task :ketch-wire:runKtlintCheckOverMacosArm64TestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintMacosArm64MainSourceSetCheck SKIPPED
+> Task :ketch-wire:ktlintMacosArm64TestSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverMacosMainSourceSet NO-SOURCE
+> Task :ketch-wire:runKtlintCheckOverMacosTestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintMacosMainSourceSetCheck SKIPPED
+> Task :ketch-wire:ktlintMacosTestSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverMingwMainSourceSet NO-SOURCE
+> Task :ketch-wire:runKtlintCheckOverMingwTestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintMingwMainSourceSetCheck SKIPPED
+> Task :ketch-wire:ktlintMingwTestSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverMingwX64MainSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintMingwX64MainSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverNativeMainSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintNativeMainSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverNativeTestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintNativeTestSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverUnixMainSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintUnixMainSourceSetCheck SKIPPED
+> Task :ketch-wire:runKtlintCheckOverUnixTestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintUnixTestSourceSetCheck SKIPPED
+> Task :ketch-wire:validateLocalSwiftPMDependencies
+> Task :ketch-wire:computeLocalPackageDependencyInputFiles
+> Task :ketch-wire:fingerprintSyntheticPackage
+> Task :ketch-wire:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :ketch-wire:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :ketch-wire:fetchSyntheticImportProjectPackages SKIPPED
+> Task :ketch-wire:compileTestKotlinMacosArm64 FROM-CACHE
+> Task :ketch-wire:detekt
+> Task :ketch-wire:fingerprintXcodebuildMacosx
+> Task :ketch-wire:dumpXcodebuildArgsMacosx SKIPPED
+> Task :ketch-wire:convertSyntheticImportProjectIntoDefFileMacosx
+> Task :ketch-wire:runKtlintCheckOverMingwX64TestSourceSet NO-SOURCE
+> Task :ketch-wire:ktlintMingwX64TestSourceSetCheck SKIPPED
+> Task :ketch-wire:ktlintCheck UP-TO-DATE
+> Task :kotlin-kit:fs:compileKotlinMingwX64
+> Task :ketch-wire:linkDebugTestMacosArm64 FROM-CACHE
+> Task :ketch-core:runKtlintCheckOverNativeMainSourceSet FROM-CACHE
+> Task :ketch-core:ktlintNativeMainSourceSetCheck FROM-CACHE
+> Task :kotlin-kit:db-native:compileKotlinMingwX64
+> Task :kotlin-kit:archive:compileKotlinMacosArm64
+> Task :kotlin-kit:fs:cinteropMtimeLinuxX64
+> Task :ketch-wire:macosArm64Test
+> Task :ketch-core:detekt
+> Task :ketch:compileFakesKotlinMingwX64
+> Task :ketch-wire:compileKotlinMingwX64
+> Task :ketch-wire:mingwX64MainKlibrary
+> Task :ketch-core:verifyCommonMainStatsDatabaseMigration
+> Task :kotlin-kit:process:commonizeCInterop
+> Task :kotlin-kit:process:compileCommonMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:process:metadataCommonMainClasses UP-TO-DATE
+> Task :kotlin-kit:archive:commonizeCInterop
+> Task :kotlin-kit:archive:compileCommonMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:archive:metadataCommonMainClasses UP-TO-DATE
+> Task :ketch-wire:compileTestKotlinJvm
+> Task :ketch-wire:compileJvmTestJava NO-SOURCE
+> Task :ketch-wire:jvmTestClasses
+> Task :ketch-core:runKtlintCheckOverCommonMainSourceSet
+> Task :ketch-wire:compileTestKotlinMingwX64
+> Task :ketch-wire:assemble
+> Task :ketch-core:ktlintCommonMainSourceSetCheck
+> Task :ketch-core:ktlintCheck
+> Task :kotlin-adwaita:adwaita:compileKotlinJvm
+> Task :kotlin-adwaita:adwaita:compileJvmMainJava NO-SOURCE
+> Task :kotlin-adwaita:adwaita:jvmMainClasses
+> Task :ketch-wire:jvmTest
+> Task :kotlin-adwaita:adwaita:jvmJar
+> Task :ketch-core:compileCommonMainKotlinMetadata
+> Task :ketch-core:metadataCommonMainClasses
+> Task :kotlin-fluent:fluent:compileKotlinJvm
+> Task :kotlin-fluent:fluent:compileJvmMainJava NO-SOURCE
+> Task :kotlin-fluent:fluent:jvmMainClasses
+> Task :kotlin-kit:fs:commonizeCInterop
+> Task :kotlin-kit:fs:compileCommonMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:fs:metadataCommonMainClasses UP-TO-DATE
+> Task :kotlin-fluent:fluent:jvmJar
+> Task :kotlin-kit:process:compileNativeMainKotlinMetadata
+> Task :kotlin-kit:process:metadataNativeMainClasses
+> Task :kotlin-kit:process:compileUnixMainKotlinMetadata
+> Task :kotlin-kit:process:metadataUnixMainClasses
+> Task :kotlin-kit:process:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:process:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:process:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:process:allMetadataJar
+> Task :kotlin-kit:archive:compileNativeMainKotlinMetadata
+> Task :kotlin-kit:archive:metadataNativeMainClasses
+> Task :kotlin-kit:fs:compileNativeMainKotlinMetadata
+> Task :kotlin-kit:fs:metadataNativeMainClasses
+> Task :kotlin-kit:archive:compileUnixMainKotlinMetadata
+> Task :kotlin-kit:archive:metadataUnixMainClasses
+> Task :kotlin-kit:archive:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:archive:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:archive:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:archive:allMetadataJar
+> Task :kotlin-kit:fs:compileUnixMainKotlinMetadata
+> Task :kotlin-kit:fs:metadataUnixMainClasses
+> Task :kotlin-kit:fs:compileLinuxMainKotlinMetadata NO-SOURCE
+> Task :kotlin-kit:fs:metadataLinuxMainClasses UP-TO-DATE
+> Task :kotlin-kit:fs:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :kotlin-kit:fs:allMetadataJar
+> Task :ketch-core:transformNativeMainDependenciesMetadata
+> Task :ketch-core:compileNativeMainKotlinMetadata
+> Task :ketch-core:metadataNativeMainClasses
+> Task :ketch-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :ketch-core:allMetadataJar
+> Task :ketch-core:compileKotlinMingwX64
+> Task :ketch-core:mingwX64MainKlibrary
+> Task :ketch-core:compileKotlinMacosArm64
+> Task :ketch-core:macosArm64MainKlibrary
+> Task :ketch:transformCommonMainDependenciesMetadata
+> Task :ketch:compileCommonMainKotlinMetadata NO-SOURCE
+> Task :ketch:metadataCommonMainClasses UP-TO-DATE
+> Task :ketch:transformNativeMainDependenciesMetadata
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes
+> Task :desktop:jar
+> Task :desktop:assemble
+> Task :ketch:compileNativeMainKotlinMetadata
+> Task :ketch:metadataNativeMainClasses
+> Task :ketch:allMetadataJar
+> Task :ketch:compileKotlinMacosArm64
+> Task :ketch:macosArm64MainKlibrary
+> Task :ketch:compileKotlinMingwX64
+> Task :ketch:mingwX64MainKlibrary
+> Task :ketch-core:compileTestKotlinMingwX64
+> Task :ketch-core:compileTestKotlinMacosArm64
+> Task :ketch-core:assemble
+> Task :ketch:compileTestKotlinMingwX64
+> Task :ketch:compileTestKotlinMacosArm64
+> Task :ketch:linkFakeToolDebugExecutableMingwX64
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses
+> Task :ketch-wire:linkDebugTestMingwX64
+> Task :ketch-wire:mingwX64Test SKIPPED
+> Task :ketch-wire:allTests
+> Task :ketch-wire:check
+> Task :ketch-wire:build

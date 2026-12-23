@@ -1,0 +1,96 @@
+Calculating task graph as no cached configuration is available for tasks: build :ketch:linkReleaseExecutableMacosArm64 :ketch:linkReleaseExecutableLinuxX64
+> Task :shared-settings:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-settings:settings-plugin:compileKotlin FROM-CACHE
+> Task :shared-settings:settings-plugin:compileJava NO-SOURCE
+> Task :shared-settings:settings-plugin:pluginDescriptors
+> Task :shared-settings:settings-plugin:processResources
+> Task :shared-settings:settings-plugin:classes
+> Task :shared-settings:settings-plugin:jar
+> Task :shared-settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-settings:genVersions
+> Task :shared-settings:compileKotlin FROM-CACHE
+> Task :shared-settings:compileJava NO-SOURCE
+> Task :shared-settings:pluginDescriptors
+> Task :shared-settings:processResources
+> Task :shared-settings:classes
+> Task :shared-settings:jar
+
+> Configure project :kotlin-glass:glass
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:12:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:13:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:14:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:15:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:19:42: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-glass/glass/build.gradle.kts:20:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+
+> Configure project :kotlin-adwaita:adwaita
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:12:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:13:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:14:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:15:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:20:42: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-adwaita/adwaita/build.gradle.kts:21:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+
+> Configure project :kotlin-fluent:fluent
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:12:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:13:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:14:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:15:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:23:42: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-fluent/fluent/build.gradle.kts:24:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+
+> Configure project :kotlin-kit
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:23:9: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:24:13: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:24:13: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:25:17: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:25:17: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:26:21: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:26:21: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:27:25: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:27:25: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:28:25: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+w: file:///Users/listepo/grok/packages-ketch-0.0.3/kotlin-kit/build.gradle.kts:28:25: Experimental API in the Kotlin Gradle Plugin: No stability guarantees can be provided. The API could get removed in the future without replacement
+
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders FROM-CACHE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins FROM-CACHE
+> Task :buildSrc:compilePluginsBlocks FROM-CACHE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors FROM-CACHE
+> Task :buildSrc:generateScriptPluginAdapters FROM-CACHE
+> Task :buildSrc:compileKotlin FROM-CACHE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+[Incubating] Problems report is available at: file:///Users/listepo/grok/ketch-release-0.0.3/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Could not determine the dependencies of task ':ketch-wire:compileTestKotlinLinuxArm64'.
+> Could not resolve all dependencies for configuration ':ketch-wire:linuxArm64TestCompileKlibraries'.
+   > Could not resolve org.jetbrains.kotlinx:atomicfu-linuxarm64:0.26.1.
+     Required by:
+         project ':ketch-wire' > io.kotest:kotest-assertions-core:6.2.6 > io.kotest:kotest-assertions-core-linuxarm64:6.2.6 > org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2 > org.jetbrains.kotlinx:kotlinx-coroutines-core-linuxarm64:1.10.2 > org.jetbrains.kotlinx:atomicfu:0.26.1
+      > No cached version of org.jetbrains.kotlinx:atomicfu-linuxarm64:0.26.1 available for offline mode.
+      > No cached version of org.jetbrains.kotlinx:atomicfu-linuxarm64:0.26.1 available for offline mode.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 13s
+18 actionable tasks: 10 executed, 8 from cache
+Configuration cache entry stored.
