@@ -285,8 +285,13 @@ private fun replaceStale(
     try {
         removeFile(path)
     } catch (e: FsException) {
-        if (e.kind == FsException.Kind.NotFound) return Reclaim.Again
-        throw e
+        // NotFound: gone between judge and remove. PermissionDenied: on Windows the previous holder
+        // may still have the file open (delete pending). Retry rather than fail the acquire.
+        return if (e.kind == FsException.Kind.NotFound || e.kind == FsException.Kind.PermissionDenied) {
+            Reclaim.Again
+        } else {
+            throw e
+        }
     }
     return if (createExclusive(path, me)) Reclaim.Taken else Reclaim.Again
 }
@@ -303,9 +308,9 @@ private fun withExtension(
 }
 
 /**
- * Is that pid still running? Only consulted when a lock file already exists, so running a program costs nothing on
- * the normal path. Asked of a program (`ps`, `tasklist`) whose answer is unambiguous; unsure means "assume held" —
- * never steal on doubt.
+ * Is that pid still running? Only consulted when a lock file already exists, so a syscall costs nothing on
+ * the normal path. Unsure means "assume held" — never steal on doubt. `EPERM` / `ACCESS_DENIED` is held:
+ * the process exists but is not ours to inspect.
  */
 expect fun processAlive(pid: Long): Boolean
 

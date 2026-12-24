@@ -14,8 +14,8 @@ class LockUnixTest {
     fun aLockHeldByAnotherUsersProcessIsNotStolen(): Unit =
         withTempDir { dir ->
             val path = joinPath(dir, "lock")
-            // pid 1 is running and is not ours to signal — the case that reads as "process is gone" if aliveness is
-            // judged by `kill(pid, 0)` alone.
+            // pid 1 is running and is not ours to signal. `kill(pid, 0)` fails with EPERM there; that
+            // must still count as alive, or a waiter would steal a lock held by another user.
             atomic(path, "1".encodeToByteArray())
             assertFailsWith<KetchError.Busy> { Lock.acquirePath(path, Report.silent()) }
         }

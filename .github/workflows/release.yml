@@ -170,6 +170,8 @@ jobs:
           set -euo pipefail
           KOTLIN_VERSION="$(sed -nE 's/^kotlin = "([^"]+)"$/\1/p' gradle/libs.versions.toml)" \
             ./gradlew -p scripts/ci/konan-bootstrap linkDebugExecutable${{ matrix.bootstrap }} --console=plain
+      - name: Prepare Conan package store
+        run: scripts/ci/prepare-conan-home.sh
       - name: Test and build
         run: ${{ matrix.command }}
       - name: Test reports

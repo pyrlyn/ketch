@@ -1,18 +1,18 @@
 package ketch.core.state
 
-import process.Command
-import process.runBounded
-import kotlin.time.Duration.Companion.seconds
-
-private val PS_TIMEOUT = 10.seconds
-private const val PS_OUTPUT = 4096L
+import platform.posix.ESRCH
+import platform.posix.errno
+import platform.posix.kill
 
 /**
- * `ps` rather than `kill(pid, 0)`: signalling a process owned by another user fails with EPERM, which reading as
- * "gone" would turn into stealing a lock that is very much still held.
+ * [kill] with signal 0 rather than `ps`. Spawning `ps` on every contended acquire is slow enough
+ * that the listing can miss a live pid under load, and that reads as gone — stealing a lock still
+ * held. `EPERM` means the process exists but is not ours to signal, so it is alive; a naive
+ * `kill(pid, 0)` that treated any failure as gone would steal a lock held by another user.
+ * `ESRCH` is the only "not running" answer. Anything else is treated as held: never steal on doubt.
  */
-actual fun processAlive(pid: Long): Boolean =
-    runCatching { Command("/bin/ps", listOf("-p", pid.toString(), "-o", "pid=")).runBounded(PS_TIMEOUT, PS_OUTPUT) }
-        .getOrNull()
-        ?.status
-        ?.success ?: true
+actual fun processAlive(pid: Long): Boolean {
+    if (pid <= 0L || pid > Int.MAX_VALUE.toLong()) return false
+    val rc = kill(pid.toInt(), 0)
+    return rc == 0 || errno != ESRCH
+}
