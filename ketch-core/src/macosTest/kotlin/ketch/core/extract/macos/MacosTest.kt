@@ -51,6 +51,58 @@ class MacosTest {
         }
     }
 
+    /** A stand-in for an expanded package: `copyPayload` only reads a `Payload` directory. */
+    private fun <T> withPayload(body: (root: Path, payload: Path, dest: Path) -> T): T =
+        withTempDir { root ->
+            val payload = joinPath(root, "expanded/Payload")
+            createDirAll(joinPath(payload, "bin"))
+            atomic(joinPath(payload, "bin/tool"), "x".encodeToByteArray())
+            createDirAll(joinPath(root, "outside"))
+            atomic(joinPath(root, "outside/secret"), "s".encodeToByteArray())
+            val dest = joinPath(root, "dest")
+            createDirAll(dest)
+            body(root, payload, dest)
+        }
+
+    @Test
+    fun aTopLevelPackageLinkOutOfThePayloadIsRefusedNotCopied() {
+        for (target in listOf("outside", "outside/secret")) {
+            withPayload { root, payload, dest ->
+                symlink(joinPath(root, target), joinPath(payload, "data"))
+                copyPayload(payload, dest)
+                // The link arrives as a link, so nothing it names is copied into the payload.
+                assertEquals(EntryKind.Symlink, entryKind(joinPath(dest, "data")), target)
+                val err = assertFailsWith<KetchError> { ensureLinksInside(dest) }
+                assertTrue(err.message.orEmpty().contains("resolves outside"), "$target: ${err.message}")
+            }
+        }
+    }
+
+    @Test
+    fun aTopLevelPackageLinkInsideThePayloadIsKept() {
+        withPayload { _, payload, dest ->
+            symlink(Path("bin"), joinPath(payload, "current"))
+            copyPayload(payload, dest)
+            ensureLinksInside(dest)
+            assertEquals(EntryKind.Symlink, entryKind(joinPath(dest, "current")))
+            assertEquals(EntryKind.File, entryKind(joinPath(dest, "bin/tool")))
+        }
+    }
+
+    @Test
+    fun aSecondComponentIsNotWrittenThroughALinkTheFirstLeft() {
+        withPayload { root, payload, dest ->
+            symlink(joinPath(root, "outside"), joinPath(payload, "data"))
+            copyPayload(payload, dest)
+            val second = joinPath(root, "second/Payload")
+            createDirAll(joinPath(second, "data"))
+            atomic(joinPath(second, "data/planted"), "p".encodeToByteArray())
+
+            assertFailsWith<KetchError> { copyPayload(second, dest) }
+            assertNull(entryKind(joinPath(root, "outside/planted")))
+        }
+    }
+
     @Test
     fun readsTheMountPointOutOfHdiutilOutput() {
         withTempDir { root ->

@@ -1,3 +1,10 @@
+---
+title: Architecture
+tags:
+  - ketch
+  - architecture
+---
+
 # Architecture
 
 ketch is a Kotlin port of the earlier Rust ketch ([pyrlyn-archive/ketch](https://github.com/pyrlyn-archive/ketch)). The Rust tree is the source of
@@ -26,4 +33,4 @@ tests record them.
 
 Files, TOML, YAML, semver, HTTP and SQLite come from `pyrlyn-kit` in the workspace's `packages/`;
 the desktop looks come from `pyrlyn-glass`, `pyrlyn-fluent` and `pyrlyn-adwaita`, which hold no
-business logic. See [building.md](building.md).
+business logic. See [[building|Building]].
