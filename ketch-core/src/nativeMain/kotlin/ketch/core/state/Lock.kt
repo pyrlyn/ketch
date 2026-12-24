@@ -308,9 +308,9 @@ private fun withExtension(
 }
 
 /**
- * Is that pid still running? Only consulted when a lock file already exists, so running a program costs nothing on
- * the normal path. Asked of a program (`ps`, `tasklist`) whose answer is unambiguous; unsure means "assume held" —
- * never steal on doubt.
+ * Is that pid still running? Only consulted when a lock file already exists, so a syscall costs nothing on
+ * the normal path. Unsure means "assume held" — never steal on doubt. `EPERM` / `ACCESS_DENIED` is held:
+ * the process exists but is not ours to inspect.
  */
 expect fun processAlive(pid: Long): Boolean
 
