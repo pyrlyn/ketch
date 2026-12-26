@@ -146,3 +146,14 @@ notes live in `docs/` and start from `docs/Home.md`.
   head holds the key convention and the glossary. The command line stays English.
 - ktlint and detekt must be clean.
 - Commit in small green steps; every change ends in a PR once the repository has a remote.
+
+## CI workflows
+
+`.github/workflows/*.yml` are generated from the CUE package in `ci/cue`, which takes the shared
+rules from [pyrlyn/ci](https://github.com/pyrlyn/ci). Edit the CUE, never the YAML:
+
+```bash
+bash ci/cue/gen.sh         # write the workflows
+bash ci/cue/gen.sh check   # fail when they differ
+bash ci/cue/gen.sh update  # take the newest pyrlyn/ci, then write them
+```
