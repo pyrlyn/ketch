@@ -1,6 +1,7 @@
 package ci
 
 import (
+	"github.com/pyrlyn/ci/pipeline"
 	shared "github.com/pyrlyn/ci/steps"
 )
 
@@ -24,7 +25,10 @@ workflows: release: {
 			required:    false
 			default:     true
 		}
-		pull_request: paths: [".github/workflows/release.yml"]
+		pull_request: {
+			paths: [".github/workflows/release.yml"]
+			types: pipeline.#PullRequestTypes
+		}
 	}
 	permissions: contents: "read"
 	concurrency: {
@@ -42,6 +46,7 @@ workflows: release: {
 	}
 	jobs: {
 		checks: {
+			if:                pipeline.#NotDraft
 			"runs-on":         "ubuntu-latest"
 			"timeout-minutes": 15
 			outputs: {

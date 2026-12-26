@@ -6,8 +6,15 @@ import (
 )
 
 // Pipeline for the ketch CLI: build, lint and test on every push to main and every pull request.
-// Linux x64 runs first and is the gate. When it is green, macOS arm64 and Windows x64 run in
-// parallel. The final job `gate` (check name `pipeline / gate`) needs all three.
+// ktlint and detekt run first, then Linux x64. When it is green, macOS arm64 and Windows x64 run in
+// parallel. The final job `gate` (check name `pipeline / gate`) needs all of them. A failed job stops
+// the rest.
+//
+// A pull request starts CI once, when it is opened or marked ready for review; drafts and later
+// pushes start nothing. Comment `/ci` or `run ci` on the pull request to run it for the last commit
+// (ci-command.yml). GitHub does not count such a run on the pull request, so `manual-result` copies
+// its result to the commit.
+//
 // macOS arm64 runs lint and the macosArm64 tests; Linux x64 runs the linuxX64 tests and links the
 // release binary; Windows x64 runs the mingwX64 tests and links the release binary (ktlint stays
 // off on that host: its excludes match "/" paths only, so it would lint SQLDelight output).
@@ -19,15 +26,12 @@ import (
 workflows: ci: {
 	name: "pipeline"
 	on: {
-		push: branches: ["main"]
-		pull_request:      {}
+		push: branches:      ["main"]
+		pull_request: types: pipeline.#PullRequestTypes
 		workflow_dispatch: {}
 	}
 	permissions: contents: "read"
-	concurrency: {
-		group:                "ci-${{ github.ref }}"
-		"cancel-in-progress": true
-	}
+	concurrency: pipeline.#Concurrency
 	env: {
 		SHARED_SETTINGS_DIR: "${{ github.workspace }}/packages/shared-settings"
 		KOTLIN_ADWAITA_DIR:  "${{ github.workspace }}/packages/pyrlyn-adwaita"
@@ -37,9 +41,35 @@ workflows: ci: {
 		KOTLIN_SNAPSHOT_DIR: "${{ github.workspace }}/packages/pyrlyn-snapshot"
 	}
 	jobs: {
-		workflows: pipeline.#Generated
+		workflows: pipeline.#Generated & {#stopRun: true}
+		lint: {
+			name:              "ktlint and detekt"
+			"runs-on":         "ubuntu-latest"
+			"timeout-minutes": 40
+			if:                pipeline.#NotDraft
+			permissions:       pipeline.#StopPermissions
+			defaults: run: shell: "bash"
+			steps: [{
+				uses: shared.#Actions.checkout.ref
+				with: "persist-credentials": false
+			}, {
+				uses: shared.#Actions.checkout.ref
+				with: {
+					repository: "pyrlyn/packages"
+					// Pinned release tag; bump when ketch needs newer shared builds.
+					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					path:                  "packages"
+					"persist-credentials": false
+				}
+			}, {
+				uses: "./.github/actions/ci-tools"
+			}, {
+				run: "mise run --shell 'bash -c' lint"
+			}, pipeline.#StopRun]
+		}
 		linux: {
 			name:              "test linuxX64"
+			needs:             ["workflows", "lint"]
 			"runs-on":         "ubuntu-latest"
 			"timeout-minutes": 120
 			defaults: run: shell: "bash"
@@ -88,9 +118,10 @@ workflows: ci: {
 		}
 		macos: {
 			name:              "test macosArm64"
-			needs:             ["workflows", "linux"]
+			needs:             ["linux"]
 			"runs-on":         "macos-26"
 			"timeout-minutes": 120
+			permissions:       pipeline.#StopPermissions
 			defaults: run: shell: "bash"
 			steps: [{
 				uses: shared.#Actions.checkout.ref
@@ -127,13 +158,14 @@ workflows: ci: {
 			}, {
 				name: "Smoke test"
 				run:  "mise run --shell 'bash -c' smoke -- macosArm64 kexe"
-			}]
+			}, pipeline.#StopRun]
 		}
 		windows: {
 			name:              "test mingwX64"
-			needs:             ["workflows", "linux"]
+			needs:             ["linux"]
 			"runs-on":         "windows-latest"
 			"timeout-minutes": 120
+			permissions:       pipeline.#StopPermissions
 			defaults: run: shell: "bash"
 			steps: [{
 				// Snapshots and fixtures are compared byte for byte; keep LF on the Windows runner.
@@ -174,27 +206,34 @@ workflows: ci: {
 			}, {
 				name: "Smoke test"
 				run:  "mise run --shell 'bash -c' smoke -- mingwX64 exe"
-			}]
+			}, pipeline.#StopRun]
 		}
 		gate: {
 			name:              "gate"
-			if:                "always()"
-			needs:             ["linux", "macos", "windows"]
+			if:                "always() && (\(pipeline.#NotDraft))"
+			needs:             ["workflows", "lint", "linux", "macos", "windows"]
 			"runs-on":         "ubuntu-latest"
 			"timeout-minutes": 5
 			steps: [{
 				name: "All required jobs passed"
 				run: """
 					set -euo pipefail
+					echo "workflows=${{ needs.workflows.result }}"
+					echo "lint=${{ needs.lint.result }}"
 					echo "linux=${{ needs.linux.result }}"
 					echo "macos=${{ needs.macos.result }}"
 					echo "windows=${{ needs.windows.result }}"
+					test "${{ needs.workflows.result }}" = success
+					test "${{ needs.lint.result }}" = success
 					test "${{ needs.linux.result }}" = success
 					test "${{ needs.macos.result }}" = success
 					test "${{ needs.windows.result }}" = success
 
 					"""
 			}]
+		}
+		"manual-result": pipeline.#ManualResult & {
+			needs: ["workflows", "lint", "linux", "macos", "windows", "gate"]
 		}
 	}
 }
