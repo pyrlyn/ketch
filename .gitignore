@@ -4,3 +4,6 @@ build/
 local.properties
 # PowerShell's module cache, written into the working directory when a Windows test home has no AppData\Local.
 **/Microsoft/Windows/PowerShell/
+# Obsidian: the vault settings in .obsidian/app.json are tracked, per-user state is not.
+.obsidian/workspace*.json
+.obsidian/cache

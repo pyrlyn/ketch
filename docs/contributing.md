@@ -1,3 +1,10 @@
+---
+title: Contributing
+tags:
+  - ketch
+  - guide
+---
+
 # Contributing
 
 

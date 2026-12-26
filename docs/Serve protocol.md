@@ -1,0 +1,117 @@
+---
+title: Serve protocol
+tags:
+  - ketch
+  - reference
+---
+
+# Serve protocol
+
+`ketch serve [--root DIR]` is the mode the desktop app runs the native `ketch` in. The two
+processes exchange one JSON object per line: the app writes to the child's stdin and reads its
+stdout. The types are in the `ketch-wire` module ([[Modules#ketch-wire]]); the server is
+[Server.kt](../ketch/src/nativeMain/kotlin/ketch/serve/Server.kt) and the client is
+[ServeCore.kt](../desktop/src/main/kotlin/ketch/desktop/core/ServeCore.kt).
+
+`serve` is not a declared subcommand. It is read before the argument parser runs, so it does not
+appear in `ketch --help`, the man pages or the completion scripts.
+
+The protocol version is `PROTOCOL = 1` in
+[Protocol.kt](../ketch-wire/src/commonMain/kotlin/ketch/wire/Protocol.kt). It is bumped whenever a
+record or message changes shape. Every field is written, nulls included, and field names are the
+Rust ones in snake case.
+
+## Messages
+
+What `ketch serve` writes (`ServeMessage`), tagged by `type`:
+
+| `type` | Fields | Meaning |
+| --- | --- | --- |
+| `hello` | `protocol`, `version` | The first line. The app refuses a binary that speaks another protocol. |
+| `event` | `id`, `event` | Something call `id` reported. |
+| `ask` | `id`, `question_id`, `question` | Call `id` waits for the app's answer. |
+| `result` | `id`, `outcome` | Call `id` is over. `outcome` is `ok` with a `value`, or `error` with an `error`. |
+| `rejected` | `message` | A line the binary could not take: not a message, or a call whose id is already running or queued. |
+
+What the app writes (`AppMessage`):
+
+| `type` | Fields | Meaning |
+| --- | --- | --- |
+| `call` | `id`, `call` | Start an operation. The app chooses the id. |
+| `answer` | `id`, `question_id`, `answer` | The answer to a question. One for a question no longer asked is dropped. |
+| `cancel` | `id` | Stop call `id`, running or queued. Its result is then `cancelled` unless it finished first. |
+
+## Rules
+
+- The binary answers every call with exactly one `result`, after any `event` and `ask` lines for
+  it.
+- Calls run one at a time, in the order they arrive.
+- Input is read apart from the running call, so an answer or a cancel reaches it.
+- A cancel declines the call's open questions and ends a queued call at once.
+- The end of input declines open questions and lets what was already sent finish.
+
+## Calls
+
+A call is tagged by `operation` (`Call` in
+[Call.kt](../ketch-wire/src/commonMain/kotlin/ketch/wire/Call.kt)):
+
+| `operation` | Arguments | Returns |
+| --- | --- | --- |
+| `root` | | string |
+| `installed` | | list of `Package` |
+| `search` | `query`, `limit` | `SearchResults`; an empty query browses every known package |
+| `why` | `package` | `Resolution` |
+| `outdated` | | list of `Upgrade` |
+| `install` | `specs`, `options` | list of `Installed` |
+| `upgrade` | `names` | list of `Installed`; empty names upgrades everything |
+| `uninstall` | `names` | the removed `Package`s |
+| `changelog` | `package`, `version` | `Changelog`; a null version is the installed one |
+| `changelog_range` | `package`, `from`, `to` | list of `Changelog`, newest first |
+| `doctor` | | list of `Check` |
+| `doctor_fix` | | list of `PathChange` |
+| `history` | `package`, `limit` | list of `HistoryEvent`, newest first |
+| `info` | `package` | `PackageInfo` |
+| `pin`, `unpin` | `names` | the affected `Package`s; empty names means everything |
+| `rollback` | `package`, `to` | `Installed`; a null `to` is the newest retained version |
+| `prune` | `names`, `keep` | list of `Pruned` |
+| `registry_refresh` | | how many packages the registry now has |
+| `path_status` | | `PathStatus` |
+| `path_install` | `dry_run` | list of `PathChange` |
+| `config` | | `Settings` |
+| `package_for_link` | `url` | the package a `ketch://package/<name>` link names |
+
+`options` of `install` holds `force`, `prerelease`, `link`, `require_checksum`,
+`allow_unverified` and `bin`.
+
+## Events, questions and errors
+
+Events (`Event`) are `step` (a package reached a stage: `resolving`, `downloading`, `verifying`,
+`extracting`, `trusting`, `installing`), `status`, `success`, `warn`, `note`, `debug`, and the
+task events `began`, `sized`, `progress`, `ended` and `abandoned`. Task ids are unique for the
+`ketch serve` process, so a progress event can be matched to the task its `began` opened.
+
+Questions (`Question`) are `choose_binary`, `stop_processes` and `confirm_remove_leftover`. An
+answer is an `index` or a `confirm`.
+
+Errors (the wire `KetchError`) are `busy` (another process holds the lock, with an optional
+`pid`), `cancelled`, `not_found`, `network`, `verification` and `other`. The core's own error
+hierarchy has more cases; the app is told only the ones it acts on differently.
+
+## Contract scenarios
+
+The JSON files in [desktop/contract/scenarios](../desktop/contract/scenarios) each record one
+call, what the core said and asked while it ran, and how it ended. They are generated by the Rust
+tree and copied here unchanged. `ScenarioTest` in `ketch-wire` reads every file into the wire
+types and writes it back, and the desktop app's `FakeCore` replays them in its tests. The format
+is described in [desktop/contract/README.md](../desktop/contract/README.md).
+
+## Trying it by hand
+
+Because the end of input lets what was sent finish, a file of calls can be piped in:
+
+```bash
+ketch serve < calls.jsonl
+```
+
+A line such as `{"type":"call","id":1,"call":{"operation":"installed"}}` asks for the installed
+packages.
