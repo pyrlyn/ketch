@@ -55,9 +55,8 @@ workflows: ci: {
 			}, {
 				uses: shared.#Actions.checkout.ref
 				with: {
-					repository: "pyrlyn/packages"
-					// Pinned release tag; bump when ketch needs newer shared builds.
-					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					repository:            "pyrlyn/packages"
+					ref:                   _packagesRevision
 					path:                  "packages"
 					"persist-credentials": false
 				}
@@ -79,9 +78,8 @@ workflows: ci: {
 			}, {
 				uses: shared.#Actions.checkout.ref
 				with: {
-					repository: "pyrlyn/packages"
-					// Pinned release tag; bump when ketch needs newer shared builds.
-					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					repository:            "pyrlyn/packages"
+					ref:                   _packagesRevision
 					path:                  "packages"
 					"persist-credentials": false
 				}
@@ -130,7 +128,7 @@ workflows: ci: {
 				uses: shared.#Actions.checkout.ref
 				with: {
 					repository:            "pyrlyn/packages"
-					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					ref:                   _packagesRevision
 					path:                  "packages"
 					"persist-credentials": false
 				}
@@ -178,7 +176,7 @@ workflows: ci: {
 				uses: shared.#Actions.checkout.ref
 				with: {
 					repository:            "pyrlyn/packages"
-					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					ref:                   _packagesRevision
 					path:                  "packages"
 					"persist-credentials": false
 				}
