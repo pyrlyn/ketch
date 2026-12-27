@@ -363,7 +363,8 @@ private fun zipMember(
 ) {
     val name = entry.name
     // Finder metadata, not payload; and the root listed as a member (`./`), which already exists.
-    if (name.startsWith("__MACOSX/") || name.endsWith("/.DS_Store") || (entry.isDir && isRootMember(name))) return
+    val finderMetadata = name.startsWith("__MACOSX/") || name.endsWith("/.DS_Store")
+    if (finderMetadata || (entry.isDir && isRootMember(name))) return
     val safe = safeMemberPath(name)
     val out = joinPath(dest, safe)
     budget.entry()
