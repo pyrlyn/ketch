@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyrlyn/packages
-          ref: cc286918bf40a71aa09dd5cfcf6497fc173d36de
+          ref: 9fa2c3495054bbc7bfa6d1198b68f1bfbaf5ee1f
           path: packages
           persist-credentials: false
       - uses: ./.github/actions/ci-tools
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyrlyn/packages
-          ref: cc286918bf40a71aa09dd5cfcf6497fc173d36de
+          ref: 9fa2c3495054bbc7bfa6d1198b68f1bfbaf5ee1f
           path: packages
           persist-credentials: false
       - uses: ./.github/actions/ci-tools
@@ -127,7 +127,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyrlyn/packages
-          ref: cc286918bf40a71aa09dd5cfcf6497fc173d36de
+          ref: 9fa2c3495054bbc7bfa6d1198b68f1bfbaf5ee1f
           path: packages
           persist-credentials: false
       - uses: ./.github/actions/ci-tools
@@ -169,7 +169,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyrlyn/packages
-          ref: cc286918bf40a71aa09dd5cfcf6497fc173d36de
+          ref: 9fa2c3495054bbc7bfa6d1198b68f1bfbaf5ee1f
           path: packages
           persist-credentials: false
       - uses: ./.github/actions/ci-tools

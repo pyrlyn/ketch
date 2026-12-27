@@ -173,7 +173,7 @@ workflows: release: {
 				uses: shared.#Actions.checkout.ref
 				with: {
 					repository:            "pyrlyn/packages"
-					ref:                   "cc286918bf40a71aa09dd5cfcf6497fc173d36de"
+					ref:                   _packagesRevision
 					path:                  "packages"
 					"persist-credentials": false
 				}
