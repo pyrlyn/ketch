@@ -4,6 +4,8 @@ import ketch.core.error.KetchError
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class SafeMemberPathTest {
     @Test
@@ -26,6 +28,12 @@ class SafeMemberPathTest {
             safeMemberPathFor(raw, false)
         }
         for (raw in listOf("bin/console", "lib/nullable.so", "com10", "./bin/tool.exe")) safeMemberPathFor(raw, true)
+    }
+
+    @Test
+    fun onlyTheArchiveRootIsARootMember() {
+        for (raw in listOf(".", "./", "././", ".//")) assertTrue(isRootMember(raw), raw)
+        for (raw in listOf("", "/", "/./", "./bin", "..", "../", ".hidden/")) assertFalse(isRootMember(raw), raw)
     }
 
     @Test

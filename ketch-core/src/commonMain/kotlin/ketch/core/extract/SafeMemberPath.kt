@@ -44,3 +44,10 @@ internal fun safeMemberPathFor(
 private fun unsafeName(raw: String) = KetchError.Msg("refusing archive entry with unsafe name: $raw")
 
 private fun escapes(raw: String) = KetchError.Msg("refusing archive entry that escapes the target directory: $raw")
+
+/**
+ * True for a member that names the archive root itself: `.`, `./` and the like. `tar -czf x.tar.gz -C dir .`, a common
+ * way to pack a release, lists the root as its first directory entry. It has nothing to create, and [safeMemberPath]
+ * refuses it as an empty name.
+ */
+internal fun isRootMember(raw: String) = !raw.startsWith('/') && '.' in raw && raw.split('/').all { it.isEmpty() || it == "." }

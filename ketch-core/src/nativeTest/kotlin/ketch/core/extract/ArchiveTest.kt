@@ -155,6 +155,44 @@ class ArchiveTest {
         }
 
     @Test
+    fun aTarPackedFromItsRootDirectoryExtracts(): Unit =
+        withTempDir { tmp ->
+            // `tar -czf tool.tar.gz -C dist .` lists the root itself first, as `./`.
+            val src = joinPath(tmp, "tool.tar.gz")
+            write(
+                src,
+                gzip(
+                    TarWriter()
+                        .apply {
+                            dir("./", octal("755"))
+                            dir("./bin/", octal("755"))
+                            file("./bin/tool", bytes("payload"), octal("755"))
+                        }.finish(),
+                ),
+            )
+            val dest = dir(tmp, "out")
+            TarGzExtractor.extract(src, dest)
+            assertContentEquals(bytes("payload"), bytesIfExists(joinPath(dest, "bin/tool")))
+        }
+
+    @Test
+    fun aZipListingItsRootDirectoryExtracts(): Unit =
+        withTempDir { tmp ->
+            val src = joinPath(tmp, "tool.zip")
+            write(
+                src,
+                ZipWriter()
+                    .apply {
+                        dir("./")
+                        file("./bin/tool", bytes("payload"))
+                    }.finish(),
+            )
+            val dest = dir(tmp, "out")
+            unpackZip(src, dest, unlimited())
+            assertContentEquals(bytes("payload"), bytesIfExists(joinPath(dest, "bin/tool")))
+        }
+
+    @Test
     fun aZipWithTooManyMembersIsRefused(): Unit =
         withTempDir { tmp ->
             val src = joinPath(tmp, "many.zip")

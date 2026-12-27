@@ -274,6 +274,8 @@ private class TarUnpack(
         tar: TarReader,
         entry: TarEntry,
     ) {
+        // `tar -C dir .` lists the root as `./`: ketch made that directory and keeps its mode.
+        if (entry.type == TarType.Directory && isRootMember(entry.path)) return
         val safe = safeMemberPath(entry.path)
         val out = joinPath(dest, safe)
         budget.entry()
@@ -360,8 +362,9 @@ private fun zipMember(
     symlinks: MutableList<Pair<Path, String>>,
 ) {
     val name = entry.name
-    // Finder metadata, not payload.
-    if (name.startsWith("__MACOSX/") || name.endsWith("/.DS_Store")) return
+    // Finder metadata, not payload; and the root listed as a member (`./`), which already exists.
+    val finderMetadata = name.startsWith("__MACOSX/") || name.endsWith("/.DS_Store")
+    if (finderMetadata || (entry.isDir && isRootMember(name))) return
     val safe = safeMemberPath(name)
     val out = joinPath(dest, safe)
     budget.entry()
