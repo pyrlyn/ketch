@@ -56,8 +56,9 @@ Bump it through a PR, then run the `release` workflow on `main` with `dry-run` o
 links and smoke-tests the macOS arm64, Linux x64 and Windows x64 binaries, and creates a draft prerelease
 `v<VERSION>` on that main commit with the tarballs, their `.sha256` files and `SHA256SUMS`;
 publishing the draft creates the tag. It refuses a version whose tag already exists. The pipeline
-(`.github/workflows/ci.yml`, check `pipeline / gate`) builds and tests Linux first, then macOS and
-Windows in parallel. It runs on pushes to `main`, pull requests and manual dispatches.
+(`.github/workflows/ci.yml`, check `pipeline / gate`) runs the linters, then builds and tests Linux,
+then macOS and Windows in parallel. It runs on pushes to `main`, on manual dispatches and once per pull
+request, when it is opened or marked ready for review; a `/ci` comment runs it again.
 
 ## License
 

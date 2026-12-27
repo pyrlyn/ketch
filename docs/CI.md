@@ -9,30 +9,35 @@ tags:
 
 # CI and releases
 
-Two GitHub Actions workflows live in [.github/workflows](../.github/workflows). Local builds and
+Three GitHub Actions workflows live in [.github/workflows](../.github/workflows). Local builds and
 the mise tasks they call are in [[building|Building]].
 
 ## The pipeline
 
-[ci.yml](../.github/workflows/ci.yml) (workflow `pipeline`) runs on every push to `main`, every
-pull request and on manual dispatch.
+[ci.yml](../.github/workflows/ci.yml) (workflow `pipeline`) runs on every push to `main`, on manual
+dispatch, and once for a pull request: when it is opened or marked ready for review. Drafts and later
+pushes start nothing. Comment `/ci` or `run ci` on the pull request to run it for the last commit
+([ci-command.yml](../.github/workflows/ci-command.yml)); the job `manual result` copies the result of
+such a run to the commit.
 
 ```mermaid
 flowchart LR
-    linux["test linuxX64"] --> macos["test macosArm64"] --> gate["gate"]
+    lint["ktlint and detekt"] --> linux["test linuxX64"] --> macos["test macosArm64"] --> gate["gate"]
     linux --> windows["test mingwX64"] --> gate
 ```
 
-Linux x64 runs first. When it is green, macOS arm64 and Windows x64 run in parallel. The last job,
-`gate` (check name `pipeline / gate`), succeeds only when all three did.
+ktlint, detekt and the check of the generated workflows run first, then Linux x64. When it is green,
+macOS arm64 and Windows x64 run in parallel. A failed job stops the rest. The last job, `gate` (check
+name `pipeline / gate`), succeeds only when all of them did.
 
 | Job | Runner | mise task | What it runs |
 | --- | --- | --- | --- |
+| `ktlint and detekt` | `ubuntu-latest` | `lint` | `ktlintCheck` and `detekt` |
 | `test linuxX64` | `ubuntu-latest` | `ci-linux` | `linuxX64Test` and the linuxX64 release link, with `-Pdiffuser.allTargets=true` |
 | `test macosArm64` | `macos-15` | `ci-macos` | `macosArm64Test`, `ktlintCheck`, `detekt` and the macosArm64 release link |
 | `test mingwX64` | `windows-latest` | `ci-windows` | `mingwX64Test` and the mingwX64 release link, with ktlint skipped |
 
-Each job:
+Each test job:
 
 1. Checks out this repository and `pyrlyn/packages` at a pinned commit into `packages/`, and points
    `SHARED_SETTINGS_DIR`, `KOTLIN_KIT_DIR`, `KOTLIN_SNAPSHOT_DIR`, `KOTLIN_GLASS_DIR`,
@@ -55,7 +60,7 @@ Details that differ per system:
 - The Windows job turns `core.autocrlf` off, because snapshots and fixtures are compared byte for
   byte.
 - ktlint is skipped on Windows because its excludes match `/` paths only, so it would lint
-  generated SQLDelight code there. The macOS job lints the same sources.
+  generated SQLDelight code there. The lint and macOS jobs cover the same sources.
 
 The desktop app's end-to-end screenshot tests (`:desktop:e2e`) are not part of this pipeline; they
 run locally and in the Docker image and the Windows VM described in [[building|Building]].
