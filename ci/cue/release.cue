@@ -179,7 +179,7 @@ workflows: release: {
 				}
 			}, {
 				uses: shared.#Actions.mise.ref
-				with: version: "2026.12.10"
+				with: version: "2026.12.15"
 			}, {
 				uses: shared.#Actions.setupGradle.ref
 				with: "cache-read-only": true
