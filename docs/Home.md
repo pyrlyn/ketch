@@ -17,6 +17,7 @@ Multiplatform desktop app.
 - [[Overview]]: what ketch is, what works today and what is still open.
 - [[Usage]]: the command line, the desktop app and where a package comes from.
 - [[Configuration]]: the ketch root, `config.toml` and the environment variables.
+- [[remaining-work|Remaining work]]: what is still open, by priority.
 
 ## How it is built
 
