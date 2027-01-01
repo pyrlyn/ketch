@@ -21,6 +21,7 @@ import kotlin.io.path.createDirectories
 import kotlin.io.path.createTempDirectory
 import kotlin.io.path.deleteRecursively
 import kotlin.io.path.exists
+import kotlin.io.path.readLines
 import kotlin.io.path.writeText
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -176,6 +177,34 @@ class ServeCoreTest {
             } finally {
                 core.close()
             }
+        }
+
+    @Test
+    fun aTokenCancelledAfterItsCallSendsNothingToTheChild(): Unit =
+        runBlocking {
+            val heard = dir.resolve("heard")
+            // Answers every line with the result of the next call.
+            val fake =
+                script(
+                    """
+                    echo '{"type":"hello","protocol":1,"version":"x"}'
+                    id=0
+                    while read -r line; do
+                        echo "${'$'}line" >>'$heard'
+                        id=$((id + 1))
+                        echo '{"type":"result","id":'${'$'}id',"outcome":{"type":"ok","value":"/r"}}'
+                    done
+                    """.trimIndent(),
+                )
+            val token = CancelToken()
+            ServeCore.start(fake).use { core ->
+                withTimeout(10.seconds) {
+                    assertEquals("/r", core.value<String>(Call.Root, cancel = token))
+                    token.cancel()
+                    assertEquals("/r", core.value<String>(Call.Root))
+                }
+            }
+            assertEquals(2, heard.readLines().size, "only the two calls: ${heard.readLines()}")
         }
 
     @Test

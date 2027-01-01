@@ -14,7 +14,14 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import semver.VersionKey
 
-/** A version string that orders like semver when it can, and like a human reading digits when it cannot. */
+/**
+ * A version string that orders like semver when it can, and like a human reading digits when it cannot.
+ *
+ * Order and equality answer different questions, so `compareTo == 0` does not mean `equals`. Order asks which release
+ * is newer, and there `v1.2.0` and `1.2.0` tie. Equality asks whether it is the same text, which names a tag and a
+ * directory in the store. Do not use a `Version` as the key of a sorted set or map: one of two such spellings would be
+ * dropped.
+ */
 @Serializable(with = VersionSerializer::class)
 class Version private constructor(
     val raw: String,

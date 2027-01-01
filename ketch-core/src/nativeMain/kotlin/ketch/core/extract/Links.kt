@@ -114,7 +114,13 @@ internal fun applyDirModes(dirs: List<Pair<Path, Int>>) {
     for ((path, mode) in dirs.sortedByDescending { rustComponents(it.first).size }) setUnixMode(path, payloadMode(mode) or OWNER_ALL)
 }
 
-/** Create hard links, then symlinks, after the rest of the archive is on disk; each pair is where the link goes and what it names. */
+/**
+ * Create hard links, then symlinks, after the rest of the archive is on disk; each pair is where the link goes and what
+ * it names.
+ *
+ * A symlink at a path another member already took is refused, whichever of the two the archive lists first: links wait
+ * until the end, so which member came last is no longer known here.
+ */
 internal fun finishDeferredLinks(
     dest: Path,
     hardlinks: List<Pair<Path, String>>,
@@ -126,7 +132,10 @@ internal fun finishDeferredLinks(
         walkInside(dest, safeTarget, create = false)
         writeHardlink(joinPath(dest, safeTarget), out)
     }
-    for ((out, target) in symlinks) writeSymlink(target, out)
+    for ((out, target) in symlinks) {
+        if (entryKind(out) != null) throw KetchError.Msg("refusing archive link $out -> $target: another member has the same path")
+        writeSymlink(target, out)
+    }
     // Only now, with every link in place, does a target mean what the kernel will make of it: a later link can
     // reroute an earlier one.
     for ((out, target) in symlinks) {

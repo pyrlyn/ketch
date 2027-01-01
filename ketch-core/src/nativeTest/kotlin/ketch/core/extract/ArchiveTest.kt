@@ -175,6 +175,52 @@ class ArchiveTest {
             assertContentEquals(bytes("payload"), bytesIfExists(joinPath(dest, "bin/tool")))
         }
 
+    /** What `tar -r` leaves behind: the same path twice, the newer member last. */
+    @Test
+    fun aLaterTarMemberReplacesAnEarlierFile(): Unit =
+        withTempDir { dest ->
+            val archive =
+                TarWriter()
+                    .apply {
+                        file("bin/tool", bytes("an older, longer payload"), octal("644"))
+                        file("bin/tool", bytes("newer"), octal("755"))
+                    }.finish()
+            unpackTar(source(archive), dest, unlimited())
+            assertContentEquals(bytes("newer"), bytesIfExists(joinPath(dest, "bin/tool")))
+        }
+
+    @Test
+    fun aSymlinkMemberAtAnotherMembersPathIsRefused(): Unit =
+        withTempDir { tmp ->
+            val link: TarWriter.() -> Unit = { symlink("bin/tool", "real") }
+            val file: TarWriter.() -> Unit = { file("bin/tool", bytes("payload"), octal("755")) }
+            for ((name, members) in listOf("link last" to listOf(file, link), "file last" to listOf(link, file))) {
+                val archive =
+                    TarWriter()
+                        .apply {
+                            file("bin/real", bytes("real"), octal("755"))
+                            members.forEach { it() }
+                        }.finish()
+                val dest = dir(tmp, name)
+                val message = refusal { unpackTar(source(archive), dest, unlimited()) }
+                assertTrue("another member has the same path" in message, "$name: $message")
+                assertContentEquals(bytes("payload"), bytesIfExists(joinPath(dest, "bin/tool")), name)
+            }
+        }
+
+    /** Some Windows tools write `\\` between directories. Taken as a separator there and as a name elsewhere, it is refused. */
+    @Test
+    fun aZipWithBackslashesInItsMemberNamesIsRefused(): Unit =
+        withTempDir { tmp ->
+            val src = joinPath(tmp, "tool.zip")
+            write(src, ZipWriter().apply { file("bin\\tool.exe", bytes("MZ")) }.finish())
+            val dest = dir(tmp, "out")
+            val message = refusal { unpackZip(src, dest, unlimited()) }
+            assertTrue("bin\\tool.exe" in message, message)
+            assertFalse(exists(joinPath(dest, "bin")))
+            assertFalse(exists(joinPath(dest, "bin\\tool.exe")))
+        }
+
     @Test
     fun aZipListingItsRootDirectoryExtracts(): Unit =
         withTempDir { tmp ->

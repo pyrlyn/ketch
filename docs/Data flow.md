@@ -95,7 +95,9 @@ show (`resolving`, `downloading`, `verifying`, `extracting`, `trusting`, `instal
   each asset's file name for this machine. `ketch why` runs the same functions, so its
   explanation cannot drift from what an install would do.
 - **Download and verify.** One HTTP client serves the process. A download is hashed while it
-  streams and held to a size limit, then compared with the checksum the release publishes.
+  streams and held to a size limit, then compared with the checksum the release publishes. When two
+  checksum files of a release disagree about the asset, ketch warns and names both files; the first one
+  decides.
 - **Extract.** The format is detected from the content, never from the file name. Every archive
   member path passes `safeMemberPath`, which refuses absolute paths and `..` components.
 - **Verify trust.** A manifest's `trust` table asks for a publisher signature. The verifiers are
