@@ -4,6 +4,7 @@ import fs.joinPath
 import fs.readText
 import ketch.core.error.KetchError
 import ketch.core.manifest.BUILTIN_TOML
+import ketch.core.testing.DOCS
 import ketch.core.testing.RUST_FIXTURES
 import ketch.core.testing.Schema
 import ketch.core.tomlfile.parse
@@ -24,7 +25,7 @@ import kotlin.test.assertTrue
  * editor passes, the port must take, and what the port refuses, the schema must refuse too.
  */
 class ManifestSchemaTest {
-    private val schema = Schema.file("manifest.schema.json")
+    private val schema = Schema.file("manifest.schema.json", DOCS)
 
     private fun errors(tomlText: String) = schema.errors(toJson(tomlText, "manifest"))
 
@@ -67,7 +68,7 @@ class ManifestSchemaTest {
         var seen = 0
         for (file in listOf("MANIFESTS.md", "REGISTRY.md")) {
             // A Windows checkout may have turned LF into CRLF.
-            val text = readText(joinPath(RUST_FIXTURES, file)).replace("\r\n", "\n")
+            val text = readText(joinPath(DOCS, file)).replace("\r\n", "\n")
             for (block in text.split("```toml\n").drop(1)) {
                 val body = block.substringBefore("```")
                 val firstLine = body.lineSequence().first()
@@ -179,7 +180,7 @@ class ManifestSchemaTest {
 
     private fun schemaJson(): JsonObject =
         kotlinx.serialization.json.Json
-            .parseToJsonElement(readText(joinPath(RUST_FIXTURES, "manifest.schema.json")))
+            .parseToJsonElement(readText(joinPath(DOCS, "manifest.schema.json")))
             .jsonObject
 
     private companion object {

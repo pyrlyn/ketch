@@ -68,6 +68,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/ci-tools
       - run: mise run --shell 'bash -c' lint
+      - run: mise run --shell 'bash -c' install-test
       - if: failure()
         uses: pyrlyn/ci/.github/actions/stop-run@6ef9d2e4bb1b1e1bcd3b33fad962d0de7e29d106
   linux:

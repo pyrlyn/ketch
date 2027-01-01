@@ -1,3 +1,10 @@
+---
+title: Manifests
+tags:
+  - ketch
+  - reference
+---
+
 # Manifests
 
 A manifest is the config for one package: where it comes from, which release
@@ -13,8 +20,8 @@ The same schema is used in three places:
 | Where | File | Applies to |
 | --- | --- | --- |
 | Your machine | `~/.ketch/manifests/<name>.toml` | just you |
-| The package registry | `<package>/ketch.toml` | everyone — see [REGISTRY.md](REGISTRY.md) |
-| Built into ketch | `crates/ketch-core/src/builtin.toml` | everyone, offline |
+| The package registry | `<package>/ketch.toml` | everyone — see [[REGISTRY]] |
+| Built into ketch | [`BUILTIN_TOML`](../ketch-core/src/commonMain/kotlin/ketch/core/manifest/Registry.kt) | everyone, offline |
 
 They are searched in that order, so a manifest of your own always wins.
 
@@ -35,12 +42,12 @@ there, and `--yes` writes it without the final confirmation. The answers can
 be piped to stdin instead — one per line, an empty line taking the default —
 so the questionnaire works from a script as well as a terminal. From there,
 offering the file to everyone is a registry pull request — see
-[REGISTRY.md](REGISTRY.md).
+[[REGISTRY]].
 
 When the package is already in winget, Homebrew or Arch Linux, `ketch import`
 writes the manifest from that definition instead, keeping only the fields
 below that ketch needs — see
-[`ketch import`](COMMANDS.md#ketch-import-wingetbrewlinux-name---dry-run---yes).
+[[Usage#Packages|`ketch import`]].
 
 ```bash
 ketch import brew codex --dry-run   # print ~/.ketch/manifests/codex.toml
@@ -62,7 +69,7 @@ source = "github:BurntSushi/ripgrep"
 
 It describes one package: a registry or project `ketch.toml`, or a
 single-package file in `~/.ketch/manifests/`. A file holding a `[[package]]`
-array, as `builtin.toml` does, is a list of them and not this shape. `name` is
+array, as the built-in registry does, is a list of them and not this shape. `name` is
 optional in the schema because a registry folder supplies it; everywhere else
 ketch still requires it.
 
@@ -276,6 +283,11 @@ A checksum proves the download is the file the release lists. A signature
 proves who published it. `trust` names that publisher, and ketch refuses a
 release that does not carry their signature.
 
+> [!warning]
+> ketch does not check signatures yet. A policy with `mode = "require"`, the default, refuses every
+> install, and one with `mode = "warn"` installs on the checksum alone and says so. What follows
+> describes the policy a manifest can already state and what the verifiers will accept.
+
 ```toml
 [trust]
 verifier = "sigstore"
@@ -415,4 +427,4 @@ ketch install <name> --verbose
 
 `--verbose` reports which tier the manifest came from, which asset was picked
 and why, and what got linked. To offer it to everyone, send the same file to the
-registry as `<name>/ketch.toml` — see [REGISTRY.md](REGISTRY.md).
+registry as `<name>/ketch.toml` — see [[REGISTRY]].

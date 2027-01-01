@@ -59,6 +59,7 @@ The Kotlin/Native debug executable lives at `ketch/build/bin/<target>/debugExecu
 | `mise run e2e-windows` | `desktop/e2e/windows/run.sh`: the same tests in the Parallels Windows VM. |
 | `mise run ci-linux` / `ci-macos` / `ci-windows` | The platform CI Gradle commands (tests and the release link). |
 | `mise run konan-bootstrap -- <tasks>` | Warms the Kotlin/Native toolchain. |
+| `mise run install-test` | Runs [install.sh](../install.sh) against a stand-in release, without the network. |
 | `mise run smoke -- <target> [exe]` | Checks the exact project version reported by the release CLI, allowing a separate channel label. |
 
 ## Tests

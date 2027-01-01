@@ -7,8 +7,11 @@ import io.github.optimumcode.json.schema.ValidationError
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.JsonElement
 
-/** The schemas and docs copied from Rust ketch, which the port must keep accepting and refusing alike. */
+/** The schemas and files copied from Rust ketch, which the port must keep accepting and refusing alike. */
 val RUST_FIXTURES = Path("fixtures/rust")
+
+/** The published documentation; its manifest references and schema are tested as they are read. */
+val DOCS = Path("../docs")
 
 /** A compiled JSON Schema; the validator library stays behind this, so it can be replaced alone. */
 class Schema private constructor(
@@ -23,7 +26,10 @@ class Schema private constructor(
 
     companion object {
         /** A committed schema, as an editor would load it. */
-        fun file(name: String) = Schema(JsonSchema.fromDefinition(readText(joinPath(RUST_FIXTURES, name))))
+        fun file(
+            name: String,
+            dir: Path = RUST_FIXTURES,
+        ) = Schema(JsonSchema.fromDefinition(readText(joinPath(dir, name))))
 
         /**
          * A schema `pattern` as an editor runs it: ECMA-262, where `$` is the end of the text. The validator compiles

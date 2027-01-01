@@ -11,7 +11,18 @@ How to get ketch running and what its two front ends offer. Settings are in [[Co
 
 ## Getting ketch
 
-Build it from this repository ([[building|Building]]):
+On Apple Silicon macOS and x86-64 Linux, [install.sh](../install.sh) installs the newest release,
+prereleases included:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/pyrlyn/ketch/main/install.sh | sh
+```
+
+It checks the archive against the release's `SHA256SUMS` and runs `ketch self install` from it.
+`--version 0.0.4` picks a release and `--link-dir DIR` also links ketch into a directory that is
+already on `PATH`; pass them after `sh -s --`. Windows has no install script yet.
+
+Or build it from this repository ([[building|Building]]):
 
 ```bash
 mise install
@@ -103,10 +114,7 @@ stderr.
 | `plugin list`, `plugin dir` | Show discovered source plugins and where they are loaded from |
 
 Most projects need no manifest: ketch infers one from `owner/repo`. The manifest fields are
-described in
-[ketch-core/fixtures/rust/MANIFESTS.md](../ketch-core/fixtures/rust/MANIFESTS.md) and the registry
-layout in [REGISTRY.md](../ketch-core/fixtures/rust/REGISTRY.md); both are copies of the Rust
-tree's documents, kept here as test fixtures.
+described in [[MANIFESTS|Manifests]] and the registry layout in [[REGISTRY|The package registry]].
 
 ### ketch itself
 
