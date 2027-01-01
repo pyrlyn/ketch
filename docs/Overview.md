@@ -25,8 +25,8 @@ behaviour: the command line, its output, `config.toml`, manifests, `ketch.lock`,
 
 Two things are built here:
 
-- **`ketch`**, the command line, a Kotlin/Native executable for macOS arm64, Linux x64 and arm64,
-  and Windows x64.
+- **`ketch`**, the command line, a Kotlin/Native executable for macOS arm64, Linux x64
+  and Windows x64. Linux arm64 builds from source, but no release has it.
 - **Ketch desktop**, one Compose Multiplatform app on the JVM for macOS, Windows and Linux. It runs
   the native `ketch` as a child process (`ketch serve`) and talks to it over a JSON-lines protocol.
   It wears a different look per system: Liquid Glass on macOS, a Windows 11 look on Windows, an
@@ -63,7 +63,8 @@ Not there yet:
 - **Parallel installs.** `--jobs` is accepted, but a batch installs one package at a time. The
   reason and the planned fix are in [roadmap.md](../roadmap.md).
 - **The full-screen terminal UI** of Rust ketch (`src/tui`) is not ported; the roadmap lists it.
-- **Release and docs work** (install scripts, self-update artefacts) is task T15 and still open.
+- **Release and docs work** (task T15): there is no install script for Windows and no Linux arm64
+  binary yet.
   The desktop app's package version is a fixed `1.0.0` until then.
 - The desktop app does not update itself; [ideas.md](../ideas.md) holds the idea.
 

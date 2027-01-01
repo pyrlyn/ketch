@@ -32,7 +32,7 @@ name `pipeline / gate`), succeeds only when all of them did.
 
 | Job | Runner | mise task | What it runs |
 | --- | --- | --- | --- |
-| `ktlint and detekt` | `ubuntu-latest` | `lint` | `ktlintCheck` and `detekt` |
+| `ktlint and detekt` | `ubuntu-latest` | `lint`, `install-test` | `ktlintCheck` and `detekt`, then [install.sh](../install.sh) against a stand-in release |
 | `test linuxX64` | `ubuntu-latest` | `ci-linux` | `linuxX64Test` and the linuxX64 release link, with `-Pdiffuser.allTargets=true` |
 | `test macosArm64` | `macos-15` | `ci-macos` | `macosArm64Test`, `ktlintCheck`, `detekt` and the macosArm64 release link |
 | `test mingwX64` | `windows-latest` | `ci-windows` | `mingwX64Test` and the mingwX64 release link, with ktlint skipped |

@@ -17,6 +17,8 @@ Multiplatform desktop app.
 - [[Overview]]: what ketch is, what works today and what is still open.
 - [[Usage]]: the command line, the desktop app and where a package comes from.
 - [[Configuration]]: the ketch root, `config.toml` and the environment variables.
+- [[MANIFESTS|Manifests]]: every field of a package's `ketch.toml`.
+- [[REGISTRY|The package registry]]: its layout, its checks and how to contribute a package.
 
 ## How it is built
 
@@ -50,7 +52,5 @@ These stay plain Markdown outside the vault's notes:
   replays in the desktop app's tests.
 - [desktop/design/README.md](../desktop/design/README.md): the design tokens the app reads.
 - [brand/README.md](../brand/README.md): the logo files, colours and usage.
-- [ketch-core/fixtures/rust/MANIFESTS.md](../ketch-core/fixtures/rust/MANIFESTS.md) and
-  [REGISTRY.md](../ketch-core/fixtures/rust/REGISTRY.md): the manifest and registry references,
-  kept as test fixtures copied from the Rust tree. The tests read their examples, so they are not
-  edited here.
+- [manifest.schema.json](manifest.schema.json): the JSON Schema of a `ketch.toml`, for editors; see
+  [[MANIFESTS#Editor support]].

@@ -19,6 +19,15 @@ brew install --cask ketch
 Follow the cask's PATH caveat for `~/.ketch/bin`, then run `ketch --version`.
 This cask bootstraps ketch's own installation and is pinned to the preview release.
 
+### Install script (Apple Silicon macOS and x86-64 Linux)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pyrlyn/ketch/main/install.sh | sh
+```
+
+It installs the newest release, prereleases included, after checking it against the release's
+`SHA256SUMS`. See [Usage](docs/Usage.md#getting-ketch) for its options.
+
 ### GitHub Releases (macOS, Linux and Windows)
 
 Choose your platform's archive from the [v0.0.4 prerelease](https://github.com/pyrlyn/ketch/releases/tag/v0.0.4):
@@ -39,7 +48,7 @@ See [release status and installation](docs/Status.md).
 
 This is the Kotlin implementation of ketch. The earlier Rust tree lives in [pyrlyn-archive/ketch](https://github.com/pyrlyn-archive/ketch).
 
-- **`ketch`** — the command line, built with Kotlin/Native for macOS (arm64), Linux (x86_64, arm64) and Windows (x64).
+- **`ketch`** — the command line, built with Kotlin/Native for macOS (arm64), Linux (x86_64) and Windows (x64).
 - **Ketch desktop** — one Compose Multiplatform app for macOS, Windows and Linux: Liquid Glass on macOS, a Windows 11 look on Windows, a dark Adwaita-style look on Linux. It runs the native `ketch` and talks to it over a JSON-lines protocol.
 
 Status: early port. What is ported so far is tracked in [plan/README.md](plan/README.md).

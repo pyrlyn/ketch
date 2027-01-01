@@ -24,6 +24,15 @@ brew install --cask ketch
 Follow the cask's PATH caveat for `~/.ketch/bin`, then run `ketch --version`.
 This cask bootstraps ketch's own installation and is pinned to the preview release.
 
+### Install script (Apple Silicon macOS and x86-64 Linux)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pyrlyn/ketch/main/install.sh | sh
+```
+
+It installs the newest release, prereleases included, after checking it against the release's
+`SHA256SUMS`. See [Usage](Usage.md#getting-ketch) for its options.
+
 ### GitHub Releases (macOS, Linux and Windows)
 
 Choose your platform's archive from the [v0.0.4 prerelease](https://github.com/pyrlyn/ketch/releases/tag/v0.0.4):

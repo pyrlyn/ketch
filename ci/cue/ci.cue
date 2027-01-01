@@ -64,6 +64,8 @@ workflows: ci: {
 				uses: "./.github/actions/ci-tools"
 			}, {
 				run: "mise run --shell 'bash -c' lint"
+			}, {
+				run: "mise run --shell 'bash -c' install-test"
 			}, pipeline.#StopRun]
 		}
 		linux: {

@@ -1,3 +1,10 @@
+---
+title: The package registry
+tags:
+  - ketch
+  - reference
+---
+
 # The package registry
 
 The registry is an ordinary GitHub repository. Every top-level folder is a
@@ -31,8 +38,8 @@ provides    = ["rg"]
 ```
 
 `source` is the only required field. The rest are the same fields a user
-manifest in `~/.ketch/manifests/` takes — [MANIFESTS.md](MANIFESTS.md) is the
-full schema, and `crates/ketch-core/src/builtin.toml` is a working example of each.
+manifest in `~/.ketch/manifests/` takes — [[MANIFESTS]] is the
+full schema, and [`BUILTIN_TOML`](../ketch-core/src/commonMain/kotlin/ketch/core/manifest/Registry.kt) is a working example of each.
 
 `name` may be given, but it must equal the folder name — a package that
 disagrees with its folder would be unreachable under the name the folder
@@ -65,7 +72,7 @@ Before merge, the same problems are fatal. `ketch registry validate` turns
 parse errors, validation errors, and name or alias collisions into a failing
 run so they cannot land.
 
-[`Manifest::validate`](MANIFESTS.md) also applies to `~/.ketch/manifests/*.toml`.
+[[MANIFESTS#What ketch checks|`Manifest::validate`]] also applies to `~/.ketch/manifests/*.toml`.
 Registry entries must additionally pass the `local:` and folder-name rules in
 the table above — rules user manifests never see — so a manifest that installs
 locally is not necessarily one that can be contributed as-is.
@@ -98,7 +105,7 @@ ketch registry validate .
 
 That is what must pass before merge: every `ketch.toml` parsed, checked
 against its folder name, refused when `source` is `local:`, passed through
-[`Manifest::validate`](MANIFESTS.md), with name and alias collisions failing
+[[MANIFESTS#What ketch checks|`Manifest::validate`]], with name and alias collisions failing
 the run.
 
 To also offline-install the entries a pull request changes, put one local
@@ -126,11 +133,8 @@ unpack fails the same way as a collision.
 - A fixture install is extra proof for changed entries. It does not replace
   the tree-wide collision scan.
 
-Registry CI was deliberately dropped (plan.md F2): the `ketch-registry`
-repository removed its only workflow (commit `5a9bbd6`, "no CI is wanted in
-this repo"), so there is no upstream workflow to land this in. Validate locally
-before pushing, from the registry checkout root (or any tree laid out the same
-way):
+The registry repository runs no validation of its own. Validate locally before pushing, from the
+registry checkout root (or any tree laid out the same way):
 
 ```bash
 ketch registry validate .
@@ -200,7 +204,7 @@ A name is resolved against, in order:
 
 1. `~/.ketch/manifests/<name>.toml` — your own manifests
 2. the fetched registry
-3. the registry compiled into the binary (`crates/ketch-core/src/builtin.toml`)
+3. the registry compiled into the binary ([`BUILTIN_TOML`](../ketch-core/src/commonMain/kotlin/ketch/core/manifest/Registry.kt))
 4. inference from `owner/repo`
 
 So a local manifest always wins, and a package curated in the registry beats
