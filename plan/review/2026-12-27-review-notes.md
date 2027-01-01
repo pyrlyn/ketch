@@ -51,3 +51,17 @@ that sends a stale `Cancel` for an id the child no longer knows. Suggest letting
   `unpackMember`, which removes the existing file first.
 - A zip whose member names use `\` (archives written on Windows by some tools): today `safeMemberPath` refuses
   them outright, which is safe; a test would document that this is the intended answer and not an accident.
+
+## Decisions
+
+Added with the changes for issue #54:
+
+1. The order keeps treating `v1.2.0` and `1.2.0` as a tie and equality keeps comparing the text, because equality
+   decides which tag and which directory in the store a version names. `Version`'s documentation says so and a test
+   pins it.
+2. The first hash still decides. When another file gives the asset being installed a different one, ketch warns and
+   names the asset and both files. Refusing such an install is not decided here.
+3. Refused, with a message that names the link, on every system and in either order. Links wait until every other
+   member is on disk, so "the later member wins" cannot be told from "the earlier one" at that point.
+4. `onCancel` returns a handle, and `call` closes it.
+5. Both tests exist.

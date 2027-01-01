@@ -99,7 +99,7 @@ class ServeCore private constructor(
         // A child that ended after the check would have failed the call already; one that ended before never will.
         ended?.let { calls.remove(id)?.finish(Outcome.Error(it)) }
         send(AppMessage.Start(id, call))
-        cancel.onCancel { send(AppMessage.Cancel(id)) }
+        val onCancel = cancel.onCancel { send(AppMessage.Cancel(id)) }
         val outcome =
             try {
                 open.outcome.await()
@@ -108,6 +108,8 @@ class ServeCore private constructor(
                 send(AppMessage.Cancel(id))
                 throw e
             } finally {
+                // A token may outlive its call, and the child no longer knows this id.
+                onCancel.close()
                 calls.remove(id)
                 open.questions.cancel()
             }

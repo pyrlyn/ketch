@@ -103,4 +103,15 @@ class FakeCoreTest {
         assertEquals(2, runs)
         assertTrue(token.isCancelled)
     }
+
+    @Test
+    fun aClosedHandlerNeverRunsAndLeavesTheOthers() {
+        val token = CancelToken()
+        var runs = 0
+        val handler: () -> Unit = { runs++ }
+        token.onCancel(handler)
+        token.onCancel(handler).close()
+        token.cancel()
+        assertEquals(1, runs)
+    }
 }

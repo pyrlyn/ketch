@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -52,6 +53,8 @@ class ModelTest {
         assertEquals(0, plain.compareTo(tagged))
         assertEquals(0, tagged.compareTo(plain))
         assertTrue(tagged <= plain && plain <= tagged)
+        // The order ties, equality does not: the two name different tags.
+        assertNotEquals(plain, tagged)
     }
 
     @Test

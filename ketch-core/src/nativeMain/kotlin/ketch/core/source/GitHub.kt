@@ -162,7 +162,8 @@ class GitHubSource internal constructor(
         wanted: String,
     ): Map<String, String> {
         // Whatever the API already told us costs nothing.
-        val out = release.assets.mapNotNull { a -> a.digest?.let { a.name to it.hex } }.toMap(mutableMapOf())
+        val out = PublishedChecksums(wanted, http.report::warn)
+        for (asset in release.assets) asset.digest?.let { out.add(asset.name, it.hex, "GitHub's own digest") }
         // The sidecar for the asset actually being installed goes first. With a cap on how many are worth fetching,
         // the one file that decides this install must never be the one left out, and a release can easily publish
         // thirty sidecars with ours near the end. Aggregates count against the cap too: the heuristic that spots them
@@ -181,13 +182,13 @@ class GitHubSource internal constructor(
         var fetchError: KetchError? = null
         for (asset in candidates.take(MAX_CHECKSUM_FETCHES)) {
             try {
-                merge(out, asset, fetchChecksumFile(asset, release.draft) ?: continue)
+                out.addFile(asset.name, fetchChecksumFile(asset, release.draft) ?: continue)
             } catch (e: KetchError) {
                 fetchError = KetchError.Msg("could not fetch checksum file ${asset.name}: ${e.message}", e)
             }
         }
         if (wanted !in out && fetchError != null) throw fetchError
-        return out
+        return out.toMap()
     }
 
     /**
@@ -205,19 +206,6 @@ class GitHubSource internal constructor(
         } catch (e: KetchError.Http) {
             if (e.status == NOT_FOUND) null else throw e
         }
-
-    private fun merge(
-        out: MutableMap<String, String>,
-        asset: ReleaseAsset,
-        body: String,
-    ) {
-        val target = sidecarTarget(asset.name)
-        if (target != null) {
-            sidecarHex(body, target)?.let { out.getOrPut(target) { it } }
-        } else {
-            parseChecksumFile(body).forEach { (name, hex) -> out.getOrPut(name) { hex } }
-        }
-    }
 
     // The token goes on the request, not on the redirect: the client drops Authorization on the cross-host hop to the
     // CDN that actually serves the bytes. What it does carry is the difference between a private repository

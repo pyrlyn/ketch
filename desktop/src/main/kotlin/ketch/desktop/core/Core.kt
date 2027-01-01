@@ -61,13 +61,16 @@ class CancelToken {
         run.forEach { it() }
     }
 
-    /** Runs [handler] once when the token is cancelled, or now if it already is. */
-    fun onCancel(handler: () -> Unit) {
+    /** Runs [handler] once when the token is cancelled, or now if it already is. Close what it returns to forget [handler]. */
+    fun onCancel(handler: () -> Unit): AutoCloseable {
+        // Its own object, so closing it forgets this registration and no other one of the same function.
+        val registered = { handler() }
         val now =
             synchronized(handlers) {
-                cancelled.also { if (!it) handlers += handler }
+                cancelled.also { if (!it) handlers += registered }
             }
         if (now) handler()
+        return AutoCloseable { synchronized(handlers) { handlers.removeAll { it === registered } } }
     }
 }
 

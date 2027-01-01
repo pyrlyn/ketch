@@ -99,3 +99,48 @@ internal fun sidecarHex(
     val parsed = parseChecksumFile(body)
     return parsed[target] ?: parsed.values.singleOrNull() ?: words(body).singleOrNull()?.takeIf(::isSha256Hex)?.asciiLowercase()
 }
+
+/**
+ * The checksums a release publishes, collected from its digests and its checksum files. The first hash read for a name
+ * stays; a later file that gives [wanted], the asset being installed, another one goes to [disagree].
+ */
+internal class PublishedChecksums(
+    private val wanted: String,
+    private val disagree: (String) -> Unit,
+) {
+    private class Published(
+        val hex: String,
+        val by: String,
+    )
+
+    private val found = mutableMapOf<String, Published>()
+
+    operator fun contains(name: String) = name in found
+
+    /** Takes [hex] for [name], which the file or field [by] publishes. */
+    fun add(
+        name: String,
+        hex: String,
+        by: String,
+    ) {
+        val first = found.getOrPut(name) { Published(hex, by) }
+        if (name == wanted && first.hex != hex) {
+            disagree("the release publishes different checksums for $name: $by disagrees with ${first.by}, which is used")
+        }
+    }
+
+    /** Takes what the checksum file [file] with the text [body] says. */
+    fun addFile(
+        file: String,
+        body: String,
+    ) {
+        val target = sidecarTarget(file)
+        if (target != null) {
+            sidecarHex(body, target)?.let { add(target, it, file) }
+        } else {
+            parseChecksumFile(body).forEach { (name, hex) -> add(name, hex, file) }
+        }
+    }
+
+    fun toMap(): Map<String, String> = found.mapValues { it.value.hex }
+}
